@@ -1,0 +1,109 @@
+{
+  "school": {
+    "name": "ESCOMEGE",
+    "fullName": "École Supérieure de Commerce et de Gestion",
+    "appName": "GLT2 Phoenix",
+    "shortName": "GLT2",
+    "tagline": "Gestion Logistique & Transport",
+    "city": "Yaoundé",
+    "country": "Cameroun",
+    "cycle": "BTS",
+    "level": "Niveau II",
+    "semester": "S2 – 2025/26",
+    "className": "GLT2",
+    "academicDirector": "Pr NZONGANG Joseph",
+    "headmaster": "Mme NGOLODO Claire",
+    "specialty": "Gestion Logistique & Transport",
+    "domain": "Gestion",
+    "logoInitials": "G2",
+    "firebaseId": "glt2-phoenix"
+  },
+
+  "branding": {
+    "primaryColor": "#1A6BFF",
+    "primaryDark": "#0F52CC",
+    "primaryLight": "#4D8FFF",
+    "accentColor": "#2DD4A0",
+    "bgColor": "#04050D"
+  },
+
+  "firebase": {
+    "apiKey": "AIzaSyCNP65GYFBOHh5F0sONGDqkMbg9IIfpimc",
+    "authDomain": "glt2-phoenix.firebaseapp.com",
+    "databaseURL": "https://glt2-phoenix-default-rtdb.firebaseio.com",
+    "projectId": "glt2-phoenix",
+    "storageBucket": "glt2-phoenix.firebasestorage.app",
+    "messagingSenderId": "147464472716",
+    "appId": "1:147464472716:web:cb011ad035fea3aa1953a9"
+  },
+
+  "security": {
+    "delegateCode": "GLT2-DELEGATE-2025",
+    "vapidKey": "BOBDrtb-nFLzedLrIKWClw283ZhfxnIOrMbKQIcJ6-DLAvp50-H7YH4zlNGLRWTTRat9I7oQsbj31z4djPy6YxM"
+  },
+
+  "subjects": [
+    { "code": "GLT243", "name": "Gestion de la Chaîne Logistique", "coef": 3, "color": "#1A6BFF" },
+    { "code": "GLT245", "name": "Travaux de Synthèse", "coef": 3, "color": "#2DD4A0" },
+    { "code": "GLT117", "name": "Formation Bilingue I", "coef": 2, "color": "#E8624A" },
+    { "code": "GLT127", "name": "Formation Bilingue II", "coef": 2, "color": "#E8624A" },
+    { "code": "GLT241", "name": "Techniques Quantitatives", "coef": 3, "color": "#7C5CF9" },
+    { "code": "GLT242", "name": "Comptabilité et TIC II", "coef": 3, "color": "#F0A020" },
+    { "code": "GLT244", "name": "Gestion des Flux Logistiques", "coef": 2, "color": "#D946B8" },
+    { "code": "BQF232", "name": "Maths & Informatique", "coef": 2, "color": "#00AEEF" },
+    { "code": "CMN237", "name": "Éducation Citoyenne", "coef": 1, "color": "#10C98A" },
+    { "code": "EXPR",   "name": "Expression Française", "coef": 2, "color": "#A78BFA" },
+    { "code": "INFO",   "name": "Informatique Appliquée", "coef": 2, "color": "#64748B" },
+    { "code": "ENTR",   "name": "Entrepreneuriat", "coef": 1, "color": "#FB8C00" }
+  ],
+
+  "professors": [
+    { "name": "Dr FEUKIA",      "initials": "FE", "courses": ["GLT243 – Logistique Internationale"], "color": "#1A6BFF" },
+    { "name": "Dr NEMBOT",      "initials": "NE", "courses": ["GLT117 – Éco. Générale", "GLT127 – EOE"], "color": "#E8624A" },
+    { "name": "M. DATCHOUA",    "initials": "DA", "courses": ["GLT245 – Synthèse", "GLT243 – Sys. Log.", "GLT244 – Optim."], "color": "#2DD4A0" },
+    { "name": "M. TCHUENTE",    "initials": "TC", "courses": ["GLT245 – Conditionnement"], "color": "#7C5CF9" },
+    { "name": "M. FOSSO Joseph","initials": "FJ", "courses": ["GLT244 – Production"], "color": "#D946B8" },
+    { "name": "M. TIBIZING",    "initials": "TI", "courses": ["GLT241 – Informatique", "BQF232 – Informatique"], "color": "#00AEEF" },
+    { "name": "M. ELOMBWE",     "initials": "EL", "courses": ["GLT127 – Expression Française"], "color": "#A78BFA" },
+    { "name": "Dr NSOGA",       "initials": "NS", "courses": ["GLT241 – Probabilités et RO"], "color": "#7C5CF9" },
+    { "name": "M. EFFALA",      "initials": "EF", "courses": ["GLT242 – Comptabilité analytique"], "color": "#F0A020" },
+    { "name": "Dr NNAME",       "initials": "NN", "courses": ["GLT242 – Sys. d'info II", "GLT117 – Anglais"], "color": "#E8624A" },
+    { "name": "Mme SIGNE",      "initials": "SI", "courses": ["CMN237 – Éducation Citoyenne"], "color": "#10C98A" }
+  ],
+
+  "timetable": {
+    "Lundi": [
+      { "from": "8h30",  "to": "10h30", "code": "GLT243", "name": "Gestion de la Chaîne Logistique", "topic": "Logistique Internationale", "professor": "Dr FEUKIA" },
+      { "from": "12h00", "to": "14h00", "code": "GLT245", "name": "Travaux de Synthèse et Opération Logistique", "topic": "Travaux de Synthèse", "professor": "M. DATCHOUA" }
+    ],
+    "Mardi": [
+      { "from": "7h30",  "to": "9h30",  "code": "GLT117", "name": "Formation Bilingue I", "topic": "Économie Générale", "professor": "Dr NEMBOT" },
+      { "from": "9h30",  "to": "11h30", "code": "GLT127", "name": "Formation Bilingue II", "topic": "EOE (A.250)", "professor": "Dr NEMBOT" },
+      { "from": "12h00", "to": "13h00", "code": "GLT245", "name": "Travaux de Synthèse", "topic": "Conditionnement", "professor": "M. TCHUENTE" },
+      { "from": "14h00", "to": "16h00", "code": "GLT244", "name": "Gestion des Flux Logistiques", "topic": "Production et Productique", "professor": "M. FOSSO Joseph" }
+    ],
+    "Mercredi": [
+      { "from": "7h30",  "to": "9h30",  "code": "GLT241", "name": "Techniques Quantitatives de Gestion", "topic": "Informatique Appliquée", "professor": "M. TIBIZING" },
+      { "from": "9h30",  "to": "11h30", "code": "GLT127", "name": "Formation Bilingue II", "topic": "Expression Française", "professor": "M. ELOMBWE" },
+      { "from": "12h00", "to": "14h00", "code": "GLT241", "name": "Techniques Quantitatives I", "topic": "Probabilités et RO", "professor": "Dr NSOGA" }
+    ],
+    "Jeudi": [
+      { "from": "7h30",  "to": "9h30",  "code": "BQF232", "name": "Mathématiques et Informatique", "topic": "Informatique Appliquée", "professor": "M. TIBIZING" },
+      { "from": "9h30",  "to": "11h30", "code": "GLT242", "name": "Comptabilité et TIC II", "topic": "Comptabilité analytique", "professor": "M. EFFALA" },
+      { "from": "12h00", "to": "14h00", "code": "GLT243", "name": "Gestion de la Chaîne Logistique", "topic": "Système Logistique", "professor": "M. DATCHOUA" }
+    ],
+    "Vendredi": [
+      { "from": "7h30",  "to": "9h30",  "code": "GLT242", "name": "Comptabilité et TIC II", "topic": "Système d'information II", "professor": "Dr NNAME" },
+      { "from": "9h30",  "to": "11h30", "code": "GLT117", "name": "Formation Bilingue I", "topic": "Anglais (A.250)", "professor": "Dr NNAME" },
+      { "from": "12h00", "to": "14h00", "code": "CMN237", "name": "Éducation Citoyenne et Déontologie", "topic": "Éducation citoyenne", "professor": "Mme SIGNE" },
+      { "from": "15h00", "to": "17h00", "code": "GLT245", "name": "Travaux de Synthèse", "topic": "Travaux de Synthèse", "professor": "M. DATCHOUA" }
+    ],
+    "Samedi": [
+      { "from": "7h30",  "to": "9h30",  "code": "GLT244", "name": "Gestion des Flux Logistiques", "topic": "Initiation à l'Optimisation", "professor": "M. DATCHOUA" },
+      { "from": "9h30",  "to": "11h30", "code": "GLT245", "name": "Travaux de Synthèse", "topic": "Tableau de Bord", "professor": "M. DATCHOUA" },
+      { "from": "12h00", "to": "13h00", "code": "ENTR",   "name": "Entrepreneuriat et Marketing", "topic": "Entrepreneuriat", "professor": "—" }
+    ]
+  },
+
+  "workDays": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"]
+}

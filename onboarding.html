@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix — Configurer mon école</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05060F;--ink:#E8EDFF;--soft:#6B77A8;--muted:#2A3054;
+  --blue:#1A6BFF;--blueL:#4D8FFF;--blueD:#0A3ECC;
+  --green:#00D4A0;--amber:#F5A623;--red:#FF4466;
+  --card:rgba(12,15,35,0.8);--border:rgba(26,107,255,0.13);--border2:rgba(26,107,255,0.3);
+  --f:'Syne',sans-serif;--fb:'Inter',sans-serif;--mono:'DM Mono',monospace;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh}
+body::before{content:'';position:fixed;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(26,107,255,0.08),transparent 65%);pointer-events:none;z-index:0}
+
+/* ── LAYOUT ── */
+.container{max-width:900px;margin:0 auto;padding:40px 24px;position:relative;z-index:1}
+.back-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--soft);text-decoration:none;margin-bottom:32px;transition:color .2s}
+.back-link:hover{color:var(--ink)}
+
+/* ── HEADER ── */
+.ob-header{text-align:center;margin-bottom:48px}
+.ob-logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--blueD),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--f);font-weight:800;font-size:20px;color:#fff;margin:0 auto 20px;box-shadow:0 0 30px rgba(26,107,255,0.3)}
+.ob-title{font-family:var(--f);font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.ob-sub{font-size:14px;color:var(--soft)}
+
+/* ── STEPS INDICATOR ── */
+.steps-bar{display:flex;gap:0;margin-bottom:40px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.step-tab{flex:1;padding:12px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;border-right:1px solid var(--border);background:rgba(12,15,35,0.5)}
+.step-tab:last-child{border-right:none}
+.step-tab.active{background:rgba(26,107,255,0.1);color:var(--blueL);border-color:rgba(26,107,255,0.2)}
+.step-tab.done{color:var(--green)}
+.step-tab-num{display:block;font-family:var(--f);font-size:16px;font-weight:800;margin-bottom:2px}
+
+/* ── FORM SECTIONS ── */
+.form-step{display:none}
+.form-step.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:20px}
+.fc-title{font-family:var(--f);font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.fc-sub{font-size:13px;color:var(--soft);margin-bottom:22px}
+
+/* ── FORM ELEMENTS ── */
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:11.5px;font-weight:600;color:var(--soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.fi,.fsel{width:100%;padding:10px 13px;border-radius:9px;background:rgba(4,5,13,0.8);border:1px solid rgba(26,107,255,0.15);color:var(--ink);font-size:13.5px;font-family:var(--fb);transition:border-color .2s;outline:none}
+.fi:focus,.fsel:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,107,255,0.1)}
+.fi::placeholder{color:var(--muted)}
+.fsel option{background:#0D1022}
+
+/* ── COLOR PICKER ── */
+.color-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.color-swatch{width:32px;height:32px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:all .15s;flex-shrink:0}
+.color-swatch.selected{border-color:#fff;transform:scale(1.1);box-shadow:0 0 10px rgba(255,255,255,0.3)}
+.color-custom{display:flex;align-items:center;gap:8px;margin-top:10px}
+.color-custom input[type=color]{width:40px;height:32px;border-radius:8px;border:1px solid var(--border2);background:none;cursor:pointer;padding:2px}
+.color-custom span{font-size:12px;color:var(--soft)}
+
+/* ── PROFESSOR ROWS ── */
+.prof-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.prof-row{display:grid;grid-template-columns:1fr 80px 1fr auto;gap:10px;align-items:center;background:rgba(4,5,13,0.5);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.prof-del{width:30px;height:30px;border-radius:7px;background:rgba(255,68,102,0.08);border:1px solid rgba(255,68,102,0.15);color:var(--red);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.prof-del:hover{background:rgba(255,68,102,0.15)}
+.add-row-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:9px;background:rgba(26,107,255,0.07);border:1px solid rgba(26,107,255,0.18);color:var(--blueL);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--fb);transition:all .15s}
+.add-row-btn:hover{background:rgba(26,107,255,0.12)}
+
+/* ── TIMETABLE ── */
+.day-section{margin-bottom:18px}
+.day-label{font-family:var(--f);font-size:13px;font-weight:700;color:var(--soft);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between}
+.slot-row{display:grid;grid-template-columns:80px 80px 1fr 1fr 1fr auto;gap:8px;align-items:center;background:rgba(4,5,13,0.5);border:1px solid var(--border);border-radius:9px;padding:8px 10px;margin-bottom:6px}
+.slot-del{width:26px;height:26px;border-radius:6px;background:rgba(255,68,102,0.06);border:1px solid rgba(255,68,102,0.12);color:var(--red);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.slot-del:hover{background:rgba(255,68,102,0.12)}
+.add-slot-btn{font-size:11.5px;font-weight:600;color:var(--blueL);background:none;border:none;cursor:pointer;font-family:var(--fb);padding:4px 0;display:flex;align-items:center;gap:5px;transition:opacity .15s}
+.add-slot-btn:hover{opacity:.75}
+
+/* ── NAVIGATION BUTTONS ── */
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.btn-back{padding:11px 24px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);color:var(--soft);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--f);transition:all .2s}
+.btn-back:hover{color:var(--ink);background:rgba(255,255,255,0.07)}
+.btn-next{padding:11px 28px;border-radius:10px;background:linear-gradient(135deg,var(--blueD),var(--blue));color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--f);border:none;transition:all .2s;box-shadow:0 4px 16px rgba(26,107,255,0.25);display:flex;align-items:center;gap:8px}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(26,107,255,0.35)}
+.btn-generate{padding:14px 36px;border-radius:12px;background:linear-gradient(135deg,var(--blueD),var(--blue));color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--f);border:none;transition:all .2s;box-shadow:0 6px 24px rgba(26,107,255,0.3);display:flex;align-items:center;gap:10px}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(26,107,255,0.4)}
+
+/* ── PREVIEW ── */
+.preview-box{background:rgba(0,212,160,0.04);border:1px solid rgba(0,212,160,0.2);border-radius:14px;padding:20px;margin-bottom:20px}
+.preview-title{font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px}
+.preview-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px}
+.preview-item:last-child{border:none}
+.preview-key{color:var(--soft);width:160px;flex-shrink:0}
+.preview-val{color:var(--ink);font-weight:600}
+.preview-color{width:20px;height:20px;border-radius:5px;flex-shrink:0}
+
+/* ── SUCCESS ── */
+.success-screen{display:none;text-align:center;padding:60px 20px;animation:fadeIn .4s ease}
+.success-icon{font-size:56px;margin-bottom:20px}
+.success-title{font-family:var(--f);font-size:26px;font-weight:800;margin-bottom:10px}
+.success-sub{font-size:15px;color:var(--soft);margin-bottom:32px;line-height:1.6}
+.download-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--f);border:none;transition:all .2s;text-decoration:none}
+.dl-btn.primary{background:linear-gradient(135deg,var(--blueD),var(--blue));color:#fff;box-shadow:0 4px 16px rgba(26,107,255,0.3)}
+.dl-btn.primary:hover{transform:translateY(-1px)}
+.dl-btn.outline{background:rgba(255,255,255,0.04);border:1px solid var(--border2);color:var(--ink)}
+.instructions{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:left;max-width:500px;margin:0 auto}
+.inst-title{font-family:var(--f);font-size:13px;font-weight:700;margin-bottom:14px;color:var(--blueL)}
+.inst-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:13px;color:var(--soft)}
+.inst-num{width:22px;height:22px;border-radius:50%;background:rgba(26,107,255,0.1);border:1px solid rgba(26,107,255,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--blueL);flex-shrink:0;margin-top:1px}
+
+@media(max-width:700px){.f2,.f3{grid-template-columns:1fr}.prof-row{grid-template-columns:1fr 1fr}.slot-row{grid-template-columns:1fr 1fr 1fr}.steps-bar{flex-direction:column;border-radius:12px}.step-tab{border-right:none;border-bottom:1px solid var(--border)}.step-tab:last-child{border-bottom:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="landing.html" class="back-link">← Retour</a>
+
+  <div class="ob-header">
+    <div class="ob-logo">P</div>
+    <h1 class="ob-title">Configurer mon école</h1>
+    <p class="ob-sub">Remplissez ce formulaire et recevez votre application Phoenix personnalisée.</p>
+  </div>
+
+  <div class="steps-bar">
+    <div class="step-tab active" onclick="goStep(1)"><span class="step-tab-num">1</span>École</div>
+    <div class="step-tab" onclick="goStep(2)"><span class="step-tab-num">2</span>Identité</div>
+    <div class="step-tab" onclick="goStep(3)"><span class="step-tab-num">3</span>Professeurs</div>
+    <div class="step-tab" onclick="goStep(4)"><span class="step-tab-num">4</span>Emploi du temps</div>
+    <div class="step-tab" onclick="goStep(5)"><span class="step-tab-num">5</span>Générer</div>
+  </div>
+
+  <!-- STEP 1 — ÉCOLE INFO -->
+  <div class="form-step active" id="step-1">
+    <div class="form-card">
+      <div class="fc-title">🏫 Informations de l'établissement</div>
+      <div class="fc-sub">Ces informations apparaîtront dans l'application et les documents officiels.</div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Nom court de l'école *</label><input class="fi" id="s-name" placeholder="ex : ESCOMEGE" required></div>
+        <div class="fg"><label class="fl">Nom complet</label><input class="fi" id="s-fullname" placeholder="ex : École Supérieure de Commerce..."></div>
+      </div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Ville</label><input class="fi" id="s-city" placeholder="ex : Yaoundé"></div>
+        <div class="fg"><label class="fl">Pays</label><input class="fi" id="s-country" value="Cameroun"></div>
+      </div>
+      <div class="f3">
+        <div class="fg"><label class="fl">Cycle *</label>
+          <select class="fsel" id="s-cycle">
+            <option value="BTS">BTS</option>
+            <option value="Licence">Licence</option>
+            <option value="Master">Master</option>
+            <option value="Lycée">Lycée</option>
+            <option value="Collège">Collège</option>
+            <option value="Primaire">Primaire</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Niveau *</label><input class="fi" id="s-level" placeholder="ex : Niveau II"></div>
+        <div class="fg"><label class="fl">Semestre / Année</label><input class="fi" id="s-semester" placeholder="ex : S2 – 2025/26"></div>
+      </div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Directeur académique</label><input class="fi" id="s-director" placeholder="ex : Pr NZONGANG Joseph"></div>
+        <div class="fg"><label class="fl">Chef d'établissement</label><input class="fi" id="s-head" placeholder="ex : Mme NGOLODO Claire"></div>
+      </div>
+      <div class="fg"><label class="fl">Spécialité / Filière</label><input class="fi" id="s-specialty" placeholder="ex : Gestion Logistique & Transport"></div>
+    </div>
+    <div class="form-card">
+      <div class="fc-title">🎓 Classes</div>
+      <div class="fc-sub">Listez les classes de l'établissement. Chaque classe aura sa propre configuration.</div>
+      <div id="classes-list"></div>
+      <button class="add-row-btn" onclick="addClass()">+ Ajouter une classe</button>
+    </div>
+    <div class="form-nav">
+      <div></div>
+      <button class="btn-next" onclick="goStep(2)">Suivant → Identité visuelle</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 — IDENTITÉ VISUELLE -->
+  <div class="form-step" id="step-2">
+    <div class="form-card">
+      <div class="fc-title">🎨 Nom de l'application</div>
+      <div class="fc-sub">Le nom qui apparaîtra dans la barre du haut et sur l'écran d'accueil.</div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Nom de l'app *</label><input class="fi" id="s-appname" placeholder="ex : ESCOMEGE Phoenix"></div>
+        <div class="fg"><label class="fl">Nom court (icône)</label><input class="fi" id="s-shortname" placeholder="ex : GLT2" maxlength="6"></div>
+      </div>
+      <div class="fg"><label class="fl">Accroche / Tagline</label><input class="fi" id="s-tagline" placeholder="ex : Gestion Logistique & Transport"></div>
+      <div class="fg"><label class="fl">Initiales du logo (1-3 lettres)</label><input class="fi" id="s-initials" placeholder="ex : G2" maxlength="3" style="max-width:120px"></div>
+    </div>
+    <div class="form-card">
+      <div class="fc-title">🎨 Couleur principale</div>
+      <div class="fc-sub">La couleur de marque de votre école. Elle sera utilisée pour les boutons, accents et thème.</div>
+      <div class="fl" style="margin-bottom:10px">Choisir une couleur prédéfinie</div>
+      <div class="color-row" id="color-swatches">
+        <div class="color-swatch selected" style="background:#1A6BFF" data-color="#1A6BFF" onclick="selectColor('#1A6BFF',this)"></div>
+        <div class="color-swatch" style="background:#7C5CF9" data-color="#7C5CF9" onclick="selectColor('#7C5CF9',this)"></div>
+        <div class="color-swatch" style="background:#00D4A0" data-color="#00D4A0" onclick="selectColor('#00D4A0',this)"></div>
+        <div class="color-swatch" style="background:#E8624A" data-color="#E8624A" onclick="selectColor('#E8624A',this)"></div>
+        <div class="color-swatch" style="background:#F0A020" data-color="#F0A020" onclick="selectColor('#F0A020',this)"></div>
+        <div class="color-swatch" style="background:#D946B8" data-color="#D946B8" onclick="selectColor('#D946B8',this)"></div>
+        <div class="color-swatch" style="background:#10B981" data-color="#10B981" onclick="selectColor('#10B981',this)"></div>
+        <div class="color-swatch" style="background:#EF4444" data-color="#EF4444" onclick="selectColor('#EF4444',this)"></div>
+        <div class="color-swatch" style="background:#8B5CF6" data-color="#8B5CF6" onclick="selectColor('#8B5CF6',this)"></div>
+        <div class="color-swatch" style="background:#0EA5E9" data-color="#0EA5E9" onclick="selectColor('#0EA5E9',this)"></div>
+      </div>
+      <div class="color-custom">
+        <input type="color" id="custom-color" value="#1A6BFF" oninput="selectColor(this.value)">
+        <span>Ou choisir une couleur personnalisée</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="fc-title">🔐 Code délégué</div>
+      <div class="fc-sub">Le mot de passe secret du délégué de classe pour accéder aux fonctions d'administration.</div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Code délégué *</label><input class="fi" id="s-delegate" placeholder="ex : ISTA-DELEGATE-2025"></div>
+        <div class="fg"><label class="fl">Mémo (pour vous souvenir)</label><input class="fi" id="s-delegate-memo" placeholder="Note privée..."></div>
+      </div>
+    </div>
+    <div class="form-nav">
+      <button class="btn-back" onclick="goStep(1)">← Retour</button>
+      <button class="btn-next" onclick="goStep(3)">Suivant → Professeurs</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 — PROFESSEURS -->
+  <div class="form-step" id="step-3">
+    <div class="form-card">
+      <div class="fc-title">👨‍🏫 Corps professoral</div>
+      <div class="fc-sub">Ajoutez les professeurs. Les initiales servent à l'avatar dans la messagerie.</div>
+      <div class="prof-list" id="prof-list"></div>
+      <button class="add-row-btn" onclick="addProf()">+ Ajouter un professeur</button>
+    </div>
+    <div class="form-nav">
+      <button class="btn-back" onclick="goStep(2)">← Retour</button>
+      <button class="btn-next" onclick="goStep(4)">Suivant → Emploi du temps</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 — EMPLOI DU TEMPS -->
+  <div class="form-step" id="step-4">
+    <div class="form-card">
+      <div class="fc-title">📅 Emploi du temps</div>
+      <div class="fc-sub">Ajoutez les cours de chaque jour. De = heure début, À = heure fin.</div>
+      <div id="timetable-container"></div>
+    </div>
+    <div class="form-nav">
+      <button class="btn-back" onclick="goStep(3)">← Retour</button>
+      <button class="btn-next" onclick="goStep(5)">Suivant → Générer</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 — PREVIEW & GENERATE -->
+  <div class="form-step" id="step-5">
+    <div class="form-card">
+      <div class="fc-title">✅ Récapitulatif</div>
+      <div class="fc-sub">Vérifiez les informations avant de générer votre application.</div>
+      <div class="preview-box">
+        <div class="preview-title">Votre école</div>
+        <div id="preview-content"></div>
+      </div>
+    </div>
+    <div class="form-card" style="text-align:center;padding:36px">
+      <div style="font-size:32px;margin-bottom:12px">🚀</div>
+      <div style="font-family:var(--f);font-size:18px;font-weight:700;margin-bottom:8px">Tout est prêt !</div>
+      <div style="font-size:13px;color:var(--soft);margin-bottom:24px;line-height:1.6">
+        Cliquez sur "Générer" pour télécharger votre fichier <code style="color:var(--blueL)">school-config.json</code> personnalisé.<br>
+        Placez-le dans le même dossier que <code style="color:var(--blueL)">index.html</code> sur Hostinger.
+      </div>
+      <div class="form-nav" style="justify-content:center;gap:12px">
+        <button class="btn-back" onclick="goStep(4)">← Retour</button>
+        <button class="btn-generate" onclick="generateConfig()">
+          ⚡ Générer school-config.json
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">🎉</div>
+    <h2 class="success-title">Votre app est prête !</h2>
+    <p class="success-sub">
+      Le fichier <strong>school-config.json</strong> a été généré avec toutes vos données.<br>
+      Uploadez-le sur Hostinger avec <code style="color:#4D8FFF">index.html</code>, <code style="color:#4D8FFF">sw.js</code> et <code style="color:#4D8FFF">manifest.json</code>.
+    </p>
+    <div class="download-btns">
+      <button class="dl-btn primary" id="download-btn">⬇ Télécharger school-config.json</button>
+      <a href="landing.html" class="dl-btn outline">← Retour à l'accueil</a>
+    </div>
+    <div class="instructions">
+      <div class="inst-title">📋 Instructions de déploiement Hostinger</div>
+      <div class="inst-step"><div class="inst-num">1</div><div>Connectez-vous à hPanel Hostinger et allez dans le Tableau de bord du site.</div></div>
+      <div class="inst-step"><div class="inst-num">2</div><div>Cliquez sur <strong>File Manager</strong> → ouvrez le dossier <code>public_html</code>.</div></div>
+      <div class="inst-step"><div class="inst-num">3</div><div>Uploadez les 4 fichiers : <code>index.html</code>, <code>school-config.json</code>, <code>sw.js</code>, <code>manifest.json</code>.</div></div>
+      <div class="inst-step"><div class="inst-num">4</div><div>Visitez votre URL — l'app se charge automatiquement avec vos données !</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── STATE ──
+let currentStep = 1;
+let selectedColor = '#1A6BFF';
+let generatedConfig = null;
+
+const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+
+// ── INIT ──
+window.onload = () => {
+  // Add 1 default class
+  addClass();
+  // Add default professors
+  ['Dr ',  'M. ', 'Mme '].forEach((prefix, i) => addProf());
+  document.querySelectorAll('.prof-row input:first-child').forEach((el,i) => {
+    const defaults = ['Dr FEUKIA','M. DATCHOUA','Mme SIGNE'];
+    el.value = defaults[i]||'';
+  });
+  document.querySelectorAll('.prof-row input:nth-child(2)').forEach((el,i) => {
+    const inits = ['FE','DA','SI'];
+    el.value = inits[i]||'';
+  });
+  // Build timetable
+  buildTimetable();
+};
+
+// ── NAVIGATION ──
+function goStep(n) {
+  if(n > currentStep) {
+    if(!validateStep(currentStep)) return;
+  }
+  document.getElementById('step-' + currentStep)?.classList.remove('active');
+  document.querySelectorAll('.step-tab')[currentStep-1]?.classList.remove('active');
+  if(currentStep < n) document.querySelectorAll('.step-tab')[currentStep-1]?.classList.add('done');
+  currentStep = n;
+  document.getElementById('step-' + n)?.classList.add('active');
+  document.querySelectorAll('.step-tab')[n-1]?.classList.add('active');
+  if(n === 5) buildPreview();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validateStep(n) {
+  if(n === 1) {
+    const name = document.getElementById('s-name').value.trim();
+    if(!name) { alert('Le nom de l\'école est requis.'); return false; }
+  }
+  if(n === 2) {
+    const app = document.getElementById('s-appname').value.trim();
+    const del = document.getElementById('s-delegate').value.trim();
+    if(!app || !del) { alert('Le nom de l\'app et le code délégué sont requis.'); return false; }
+  }
+  return true;
+}
+
+// ── CLASSES ──
+function addClass() {
+  const list = document.getElementById('classes-list');
+  const div = document.createElement('div');
+  div.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;margin-bottom:10px';
+  div.innerHTML = `
+    <input class="fi" placeholder="Nom de la classe (ex : GLT2)" style="margin:0">
+    <input class="fi" placeholder="Description (ex : Gestion Logistique Niveau II)" style="margin:0">
+    <button onclick="this.parentElement.remove()" style="width:32px;height:38px;border-radius:8px;background:rgba(255,68,102,0.08);border:1px solid rgba(255,68,102,0.15);color:#FF4466;cursor:pointer;font-size:14px;flex-shrink:0">✕</button>
+  `;
+  list.appendChild(div);
+}
+
+// ── COLOR ──
+function selectColor(hex, swatch) {
+  selectedColor = hex;
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  if(swatch) swatch.classList.add('selected');
+  document.getElementById('custom-color').value = hex;
+  document.documentElement.style.setProperty('--blue', hex);
+}
+
+// ── PROFESSORS ──
+function addProf() {
+  const list = document.getElementById('prof-list');
+  const div = document.createElement('div');
+  div.className = 'prof-row';
+  div.innerHTML = `
+    <input class="fi" placeholder="Nom complet (ex : Dr FEUKIA)" style="margin:0">
+    <input class="fi" placeholder="Init. (ex : FE)" style="margin:0" maxlength="3">
+    <input class="fi" placeholder="Cours (ex : Logistique, Comptabilité)" style="margin:0">
+    <button class="prof-del" onclick="this.parentElement.remove()">✕</button>
+  `;
+  list.appendChild(div);
+}
+
+// ── TIMETABLE ──
+function buildTimetable() {
+  const container = document.getElementById('timetable-container');
+  container.innerHTML = '';
+  DAYS.forEach(day => {
+    const div = document.createElement('div');
+    div.className = 'day-section';
+    div.id = 'day-' + day;
+    div.innerHTML = `
+      <div class="day-label">
+        <span>${day}</span>
+        <button class="add-slot-btn" onclick="addSlot('${day}')">+ Ajouter un cours</button>
+      </div>
+      <div class="slots-list" id="slots-${day}"></div>
+    `;
+    container.appendChild(div);
+  });
+  // Add default slots for Monday
+  addSlot('Lundi', '8h30', '10h30', 'MATH101', 'Mathématiques', 'Prof. A');
+}
+
+function addSlot(day, from='', to='', code='', name='', prof='') {
+  const list = document.getElementById('slots-' + day);
+  const div = document.createElement('div');
+  div.className = 'slot-row';
+  div.innerHTML = `
+    <input class="fi" placeholder="De" value="${from}" style="margin:0;font-family:var(--mono);font-size:12px" title="Heure début (ex: 8h30)">
+    <input class="fi" placeholder="À" value="${to}" style="margin:0;font-family:var(--mono);font-size:12px" title="Heure fin (ex: 10h30)">
+    <input class="fi" placeholder="Code (ex: MATH)" value="${code}" style="margin:0;font-size:12px" title="Code matière">
+    <input class="fi" placeholder="Nom du cours" value="${name}" style="margin:0;font-size:12px">
+    <input class="fi" placeholder="Professeur" value="${prof}" style="margin:0;font-size:12px">
+    <button class="slot-del" onclick="this.parentElement.remove()">✕</button>
+  `;
+  list.appendChild(div);
+}
+
+// ── PREVIEW ──
+function buildPreview() {
+  const name = document.getElementById('s-name').value || '—';
+  const appName = document.getElementById('s-appname').value || '—';
+  const level = document.getElementById('s-level').value || '—';
+  const cycle = document.getElementById('s-cycle').value || '—';
+  const delegate = document.getElementById('s-delegate').value || '—';
+  const profCount = document.querySelectorAll('.prof-row').length;
+  let slotCount = 0;
+  DAYS.forEach(d => { slotCount += document.querySelectorAll(`#slots-${d} .slot-row`).length; });
+
+  document.getElementById('preview-content').innerHTML = `
+    <div class="preview-item"><span class="preview-key">Nom de l'école</span><span class="preview-val">${name}</span></div>
+    <div class="preview-item"><span class="preview-key">Application</span><span class="preview-val">${appName}</span></div>
+    <div class="preview-item"><span class="preview-key">Cycle / Niveau</span><span class="preview-val">${cycle} · ${level}</span></div>
+    <div class="preview-item"><span class="preview-key">Couleur principale</span><div class="preview-color" style="background:${selectedColor}"></div><span class="preview-val">${selectedColor}</span></div>
+    <div class="preview-item"><span class="preview-key">Code délégué</span><span class="preview-val" style="font-family:var(--mono)">${delegate}</span></div>
+    <div class="preview-item"><span class="preview-key">Professeurs</span><span class="preview-val">${profCount} configuré(s)</span></div>
+    <div class="preview-item"><span class="preview-key">Créneaux EDT</span><span class="preview-val">${slotCount} cours dans la semaine</span></div>
+  `;
+}
+
+// ── GENERATE CONFIG ──
+function generateConfig() {
+  // Gather school info
+  const school = {
+    name: v('s-name') || 'Mon École',
+    fullName: v('s-fullname') || v('s-name') || 'Mon École',
+    appName: v('s-appname') || 'Phoenix',
+    shortName: v('s-shortname') || 'PHX',
+    tagline: v('s-tagline') || 'Espace Numérique',
+    city: v('s-city') || '',
+    country: v('s-country') || 'Cameroun',
+    cycle: v('s-cycle') || 'BTS',
+    level: v('s-level') || 'Niveau I',
+    semester: v('s-semester') || '2025/26',
+    className: v('s-shortname') || v('s-name') || 'Classe',
+    academicDirector: v('s-director') || '—',
+    headmaster: v('s-head') || '—',
+    specialty: v('s-specialty') || '—',
+    domain: 'Gestion',
+    logoInitials: v('s-initials') || (v('s-shortname')||'P').slice(0,2),
+    firebaseId: slugify(v('s-name') || 'mon-ecole')
+  };
+
+  // Branding
+  const primary = selectedColor;
+  const branding = {
+    primaryColor: primary,
+    primaryDark: darken(primary, 0.3),
+    primaryLight: lighten(primary, 0.3),
+    accentColor: '#2DD4A0',
+    bgColor: '#04050D'
+  };
+
+  // Security
+  const security = {
+    delegateCode: v('s-delegate') || 'DELEGATE-2025',
+    vapidKey: ''
+  };
+
+  // Firebase (empty — school sets up their own or uses shared)
+  const firebase = {
+    apiKey: '',
+    authDomain: school.firebaseId + '.firebaseapp.com',
+    databaseURL: 'https://' + school.firebaseId + '-default-rtdb.firebaseio.com',
+    projectId: school.firebaseId,
+    storageBucket: school.firebaseId + '.firebasestorage.app',
+    messagingSenderId: '',
+    appId: ''
+  };
+
+  // Professors
+  const professors = [];
+  document.querySelectorAll('.prof-row').forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const name = inputs[0]?.value?.trim();
+    if(!name) return;
+    const initials = inputs[1]?.value?.trim() || name.slice(0,2).toUpperCase();
+    const coursesRaw = inputs[2]?.value?.trim() || '';
+    const courses = coursesRaw ? coursesRaw.split(',').map(c => c.trim()) : [];
+    professors.push({ name, initials, courses, color: randomColor() });
+  });
+
+  // Subjects — extract from timetable codes
+  const subjectMap = {};
+  const subColors = ['#1A6BFF','#2DD4A0','#E8624A','#7C5CF9','#F0A020','#D946B8','#00AEEF','#10C98A','#A78BFA','#FB8C00','#64748B','#F43F5E'];
+  let subIdx = 0;
+
+  // Timetable
+  const timetable = {};
+  DAYS.forEach(day => {
+    const slots = [];
+    document.querySelectorAll(`#slots-${day} .slot-row`).forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      const from = inputs[0]?.value?.trim();
+      const to = inputs[1]?.value?.trim();
+      const code = inputs[2]?.value?.trim();
+      const name = inputs[3]?.value?.trim();
+      const professor = inputs[4]?.value?.trim();
+      if(!from || !name) return;
+      slots.push({ from, to, code: code || name.slice(0,6).toUpperCase(), name, topic: name, professor: professor || '—' });
+      if(code && !subjectMap[code]) {
+        subjectMap[code] = { code, name, coef: 2, color: subColors[subIdx++ % subColors.length] };
+      }
+    });
+    if(slots.length) timetable[day] = slots;
+  });
+
+  const subjects = Object.values(subjectMap);
+  if(!subjects.length) {
+    subjects.push({ code:'MAT', name:'Matière principale', coef:2, color:'#1A6BFF' });
+  }
+
+  const config = { school, branding, firebase, security, subjects, professors, timetable, workDays: DAYS };
+  generatedConfig = config;
+
+  // Show success
+  document.querySelectorAll('.form-step').forEach(s => s.style.display='none');
+  document.querySelectorAll('.steps-bar').forEach(s => s.style.display='none');
+  const ss = document.getElementById('success-screen');
+  ss.style.display = 'block';
+
+  // Setup download button
+  const blob = new Blob([JSON.stringify(config, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const btn = document.getElementById('download-btn');
+  btn.onclick = () => {
+    const a = document.createElement('a');
+    a.href = url; a.download = 'school-config.json'; a.click();
+  };
+  // Auto-download
+  setTimeout(() => btn.click(), 500);
+}
+
+// ── HELPERS ──
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+function randomColor() {
+  const colors = ['#1A6BFF','#7C5CF9','#2DD4A0','#E8624A','#F0A020','#D946B8','#00AEEF','#10C98A','#A78BFA','#FB8C00'];
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+function darken(hex, pct) {
+  const n = parseInt(hex.slice(1),16);
+  const r = Math.max(0,Math.round((n>>16)*(1-pct)));
+  const g = Math.max(0,Math.round(((n>>8)&0xff)*(1-pct)));
+  const b = Math.max(0,Math.round((n&0xff)*(1-pct)));
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function lighten(hex, pct) {
+  const n = parseInt(hex.slice(1),16);
+  const r = Math.min(255,Math.round((n>>16)+(255-(n>>16))*pct));
+  const g = Math.min(255,Math.round(((n>>8)&0xff)+(255-((n>>8)&0xff))*pct));
+  const b = Math.min(255,Math.round((n&0xff)+(255-(n&0xff))*pct));
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+</script>
+</body>
+</html>

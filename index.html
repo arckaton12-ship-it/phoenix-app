@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="meta-theme" content="#1A6BFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" id="meta-app-title" content="GLT2">
+<title id="page-title">GLT2 Phoenix</title>
+<link rel="manifest" href="./manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04050D; --s1:#070915; --s2:#0A0C1C;
+  --card:rgba(13,16,34,0.65); --card-s:#0D1022;
+  --border:rgba(26,107,255,0.12); --border2:rgba(26,107,255,0.26);
+  --text:#DCE4FF; --soft:#5A6899; --muted:#2D3860;
+  --cobalt:#1A6BFF; --cobaltL:#4D8FFF; --cobaltD:#0F52CC;
+  --glow:rgba(26,107,255,0.15);
+  --grad-btn:linear-gradient(135deg,#0F52CC 0%,#1A6BFF 100%);
+  --grad-soft:linear-gradient(135deg,rgba(0,0,0,0.5) 0%,rgba(26,107,255,0.1) 100%);
+  --glass:rgba(13,16,34,0.6); --glass-b:rgba(26,107,255,0.16);
+  --green:#2DD4A0; --amber:#F0A020; --red:#F04060; --gold:#FFD700;
+  --f:'Plus Jakarta Sans',sans-serif; --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;bottom:-150px;right:-150px;width:600px;height:600px;background:radial-gradient(ellipse,rgba(26,107,255,0.07) 0%,transparent 65%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-80px;left:-80px;width:350px;height:350px;background:radial-gradient(ellipse,rgba(26,107,255,0.04) 0%,transparent 70%);pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(26,107,255,0.3);border-radius:2px}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:300;height:58px;background:rgba(4,5,13,0.9);backdrop-filter:blur(30px) saturate(1.8);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:14px}
+.hamburger{width:38px;height:38px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:all .2s;flex-shrink:0}
+.hamburger:hover{background:rgba(26,107,255,0.15);border-color:var(--border2)}
+.hb-line{width:16px;height:1.5px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open .hb-line:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open .hb-line:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open .hb-line:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.topbar-logo{display:flex;align-items:center;gap:10px;flex:1}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;box-shadow:0 0 12px rgba(26,107,255,0.4)}
+.logo-name{font-size:14px;font-weight:800;letter-spacing:-.4px}
+.logo-sep{width:1px;height:13px;background:rgba(26,107,255,0.2)}
+.logo-sub{font-size:10.5px;color:var(--soft);font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.live-clock{font-family:var(--mono);font-size:12px;color:var(--cobaltL);background:rgba(26,107,255,0.08);border:1px solid var(--border);padding:5px 11px;border-radius:20px;letter-spacing:.5px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.online-dot.off{background:var(--red);box-shadow:0 0 6px var(--red)}
+
+/* ── OVERLAY MENU ── */
+.overlay{position:fixed;inset:0;z-index:400;pointer-events:none}
+.overlay-bd{position:absolute;inset:0;background:rgba(4,5,13,0.75);backdrop-filter:blur(8px);opacity:0;transition:opacity .3s}
+.overlay-panel{position:absolute;left:0;top:0;bottom:0;width:290px;background:rgba(4,6,16,0.97);backdrop-filter:blur(40px) saturate(2);border-right:1px solid var(--glass-b);transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:4px 0 50px rgba(0,0,0,0.8)}
+.overlay.open{pointer-events:all}
+.overlay.open .overlay-bd{opacity:1}
+.overlay.open .overlay-panel{transform:translateX(0)}
+.menu-header{padding:20px 20px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.menu-avatar{width:44px;height:44px;border-radius:12px;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 0 16px rgba(26,107,255,0.35);flex-shrink:0;cursor:pointer;transition:transform .2s;position:relative}
+.menu-avatar:hover{transform:scale(1.06)}
+.menu-avatar.gold{background:linear-gradient(135deg,#8B6914,#FFD700);box-shadow:0 0 16px rgba(255,215,0,0.4)}
+.avatar-crown{position:absolute;top:-8px;right:-6px;font-size:12px}
+.menu-user-name{font-size:14px;font-weight:800;letter-spacing:-.2px}
+.menu-user-role{font-size:11px;margin-top:2px;font-weight:600}
+.menu-nav{flex:1;padding:10px 10px;overflow-y:auto}
+.msec-lbl{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;padding:10px 10px 5px}
+.mi{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;cursor:pointer;transition:all .18s;margin-bottom:2px;position:relative;border:1px solid transparent}
+.mi:hover{background:rgba(26,107,255,0.09)}
+.mi.on{background:rgba(26,107,255,0.13);border-color:rgba(26,107,255,0.2)}
+.mi.on .mi-lbl{color:var(--text);font-weight:700}
+.mi.on .mi-ico{color:var(--cobaltL)}
+.mi-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--soft);transition:color .18s}
+.mi-lbl{font-size:13px;font-weight:600;color:var(--soft);transition:color .18s;flex:1}
+.mi-cnt{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.mi-ind{position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:18px;border-radius:0 3px 3px 0;background:var(--grad-btn);box-shadow:0 0 8px rgba(26,107,255,0.6);opacity:0;transition:opacity .18s}
+.mi.on .mi-ind{opacity:1}
+.menu-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.conn-status{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:9px;background:rgba(26,107,255,0.05);border:1px solid var(--border)}
+.cs-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;animation:blink 2s infinite}
+.cs-dot.online{background:var(--green);box-shadow:0 0 5px var(--green)}
+.cs-dot.offline{background:var(--red);box-shadow:0 0 5px var(--red);animation:none}
+.cs-text{font-size:11px;color:var(--soft)}
+.cs-val{font-size:11px;font-weight:700}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── MAIN ── */
+main{padding:76px 22px 32px;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.sec{display:none}.sec.on{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-6px)}}
+.sec.entering{animation:pageIn .3s cubic-bezier(.4,0,.2,1) forwards}
+.sec.leaving{animation:pageOut .18s ease forwards}
+.pg-title{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:20px}
+.sub-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:12px}
+
+/* ── GLASS CARD ── */
+.gc{background:var(--glass);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-b);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.gc:hover{border-color:var(--border2);box-shadow:0 8px 32px rgba(26,107,255,0.07)}
+
+/* ── TODAY HERO ── */
+.hero{border-radius:20px;padding:26px 28px;margin-bottom:22px;background:var(--grad-soft);border:1px solid var(--glass-b);backdrop-filter:blur(24px);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(26,107,255,0.09) 0%,transparent 70%);pointer-events:none}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:16px;position:relative;z-index:1}
+.hero-date{font-size:10.5px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.hero-title{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.1;margin-bottom:7px}
+.hero-next{font-size:12.5px;color:var(--cobaltL);font-weight:600}
+.clock-block{text-align:right;flex-shrink:0;background:rgba(26,107,255,0.08);border:1px solid rgba(26,107,255,0.18);backdrop-filter:blur(10px);border-radius:14px;padding:11px 16px}
+.clock-hm{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--text);letter-spacing:1px;line-height:1}
+.clock-s{font-family:var(--mono);font-size:15px;color:var(--cobaltL)}
+.clock-day{font-size:9.5px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px;text-align:right}
+.b-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.pill{padding:5px 12px;border-radius:30px;font-size:10px;font-weight:700;border:1px solid;white-space:nowrap;backdrop-filter:blur(8px)}
+
+/* WEEK PROGRESS */
+.wkprog{position:relative;z-index:1;margin-top:16px}
+.wkp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.wkp-lbl{font-size:10.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.7px}
+.wkp-pct{font-size:11px;font-weight:700;color:var(--cobaltL);font-family:var(--mono)}
+.wkp-bar{height:3px;border-radius:2px;background:rgba(26,107,255,0.1);overflow:hidden;margin-bottom:10px}
+.wkp-fill{height:100%;border-radius:2px;background:var(--grad-btn);box-shadow:0 0 8px rgba(26,107,255,0.5);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.wkp-days{display:flex;gap:5px}
+.wkp-d{flex:1;padding:6px 4px;border-radius:8px;text-align:center;border:1px solid var(--border);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2px;color:var(--muted);transition:all .2s}
+.wkp-d.today{background:rgba(26,107,255,0.14);border-color:rgba(26,107,255,0.35);color:var(--cobaltL)}
+.wkp-d.past{background:rgba(26,107,255,0.04);color:var(--soft)}
+.wkp-d-cnt{font-size:8px;font-weight:500;margin-top:2px;opacity:.7}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-b);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:border-color .2s,box-shadow .2s}
+.kpi:hover{border-color:var(--border2);box-shadow:0 4px 20px rgba(26,107,255,0.07)}
+.kpi-ico{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.kpi-lbl{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.kpi-val{font-size:21px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.kpi-sub{font-size:10.5px;font-weight:600;margin-top:3px}
+
+/* COURSE CARD */
+.cc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:13px;margin-bottom:9px;display:flex;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cc:hover{border-color:var(--border2);box-shadow:0 4px 20px rgba(26,107,255,0.09);transform:translateY(-1px)}
+.cc.active-now{border-color:rgba(45,212,160,0.4);box-shadow:0 0 16px rgba(45,212,160,0.1)}
+.cc-bar{width:3px;flex-shrink:0}
+.cc-in{display:flex;align-items:center;gap:16px;padding:14px 16px;flex:1}
+.cc-t{font-family:var(--mono);font-size:10px;color:var(--soft);min-width:74px;line-height:1.8}
+.cc-info{flex:1}
+.cc-name{font-size:13px;font-weight:700;margin-bottom:2px;letter-spacing:-.1px}
+.cc-ecue{font-size:11px;color:var(--soft);margin-bottom:3px;line-height:1.4}
+.cc-who{font-size:10.5px;font-weight:600}
+.cc-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.cc-code{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);white-space:nowrap}
+.cc-now{padding:3px 8px;border-radius:6px;font-size:9px;font-weight:800;background:rgba(45,212,160,0.15);color:var(--green);border:1px solid rgba(45,212,160,0.3);letter-spacing:.3px}
+
+/* EDT */
+.days-row{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.db{padding:7px 16px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-b);cursor:pointer;font-family:var(--f);transition:all .18s}
+.db:hover{color:var(--text);border-color:var(--border2)}
+.db.on{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 0 16px rgba(26,107,255,0.28)}
+.edt-grid{display:grid;grid-template-columns:1fr 1.8fr;gap:18px}
+.mini-panel{padding:20px}
+.mini-title{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:14px}
+.mini{display:grid;grid-template-columns:30px repeat(6,1fr);gap:3px}
+.mh{font-size:8px;font-family:var(--mono);color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:4px;height:21px}
+.md{font-size:8px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.ms{height:21px;border-radius:3px;border:1px solid var(--border);margin-bottom:3px;display:flex;align-items:center;justify-content:center}
+.ms.f{border:none}
+.ms span{font-size:6.5px;font-weight:800;color:#fff;font-family:var(--mono)}
+.leg-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--soft)}
+.leg-dot{width:6px;height:6px;border-radius:2px}
+
+/* ── RAPPELS ── */
+.rem-tabs{display:flex;gap:6px;margin-bottom:18px}
+.rt{padding:7px 16px;border-radius:9px;font-size:12px;font-weight:600;color:var(--soft);background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;font-family:var(--f);transition:all .18s}
+.rt:hover{color:var(--text)}
+.rt.on{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(26,107,255,0.25)}
+.rt.gold-tab.on{background:linear-gradient(135deg,#8B6914,#FFD700);box-shadow:0 0 14px rgba(255,215,0,0.25)}
+.rem-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.fp{padding:22px}
+.f-ttl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:16px}
+.fg{margin-bottom:12px}
+.fl{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:5px}
+.fi,.fsel,.fta{width:100%;padding:9px 12px;border-radius:9px;background:rgba(4,5,13,0.85);backdrop-filter:blur(10px);border:1px solid var(--glass-b);color:var(--text);font-size:13px;font-family:var(--f);transition:border-color .15s,box-shadow .15s}
+.fi:focus,.fsel:focus,.fta:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(26,107,255,0.14)}
+.fsel option{background:#0A0C1C}
+.fta{resize:vertical;min-height:62px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sub-btn{width:100%;margin-top:14px;padding:11px;border-radius:10px;background:var(--grad-btn);color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;font-family:var(--f);transition:opacity .15s,transform .15s,box-shadow .15s;box-shadow:0 4px 18px rgba(26,107,255,0.28);letter-spacing:.1px}
+.sub-btn:hover{opacity:.85;transform:translateY(-1px);box-shadow:0 8px 26px rgba(26,107,255,0.38)}
+.sub-btn.gold{background:linear-gradient(135deg,#8B6914,#FFD700);box-shadow:0 4px 18px rgba(255,215,0,0.25);color:#000}
+.rl-pad{padding:20px}
+.rl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rl-ttl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}
+.rl-clr{font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:var(--f);font-weight:600;transition:color .15s}
+.rl-clr:hover{color:var(--red)}
+.ri{background:rgba(4,5,13,0.65);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:11px;padding:12px 13px;margin-bottom:7px;display:flex;gap:10px;align-items:flex-start;transition:border-color .15s,transform .15s;position:relative;overflow:hidden}
+.ri::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
+.ri:hover{border-color:var(--border2);transform:translateX(2px)}
+.ri.shared-item{border-color:rgba(255,215,0,0.2)}
+.ri-chk{width:18px;height:18px;border-radius:5px;border:1.5px solid;cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;transition:.15s}
+.ri-body{flex:1;min-width:0}
+.ri-tit{font-size:13px;font-weight:700;margin-bottom:4px}
+.ri-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ri-tag{padding:2px 7px;border-radius:5px;font-size:9.5px;font-weight:700}
+.ri-date{font-size:9.5px;font-family:var(--mono)}
+.ri-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:13px;flex-shrink:0;transition:color .15s;padding:0;line-height:1}
+.ri-del:hover{color:var(--red)}
+.ri-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.ri-author{font-size:9.5px;color:var(--amber);font-weight:700;margin-top:4px}
+.empty-s{text-align:center;padding:36px 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.sync-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--green);font-weight:600;padding:3px 9px;border-radius:6px;background:rgba(45,212,160,0.08);border:1px solid rgba(45,212,160,0.2);margin-bottom:12px}
+.sync-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green);animation:blink 1.5s infinite}
+
+/* ── MESSAGERIE ── */
+.msg-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;height:calc(100vh - 160px);min-height:400px}
+.conv-list{display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.conv-item{padding:12px 14px;border-radius:11px;cursor:pointer;background:var(--glass);border:1px solid var(--glass-b);transition:all .18s;display:flex;align-items:center;gap:10px}
+.conv-item:hover{border-color:var(--border2)}
+.conv-item.on{background:rgba(26,107,255,0.13);border-color:rgba(26,107,255,0.25)}
+.conv-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.conv-info{flex:1;min-width:0}
+.conv-name{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.conv-last{font-size:10.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv-cnt{min-width:18px;height:18px;border-radius:9px;background:var(--cobalt);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;flex-shrink:0}
+.chat-panel{display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-b);border-radius:16px;overflow:hidden}
+.chat-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.chat-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.chat-name{font-size:14px;font-weight:700}
+.chat-sub{font-size:10.5px;color:var(--soft)}
+.chat-online{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);margin-left:auto;flex-shrink:0}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:75%;display:flex;flex-direction:column;gap:3px}
+.msg.mine{align-self:flex-end;align-items:flex-end}
+.msg.theirs{align-self:flex-start;align-items:flex-start}
+.msg-bubble{padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.5;word-break:break-word}
+.msg.mine .msg-bubble{background:var(--grad-btn);color:#fff;border-radius:14px 14px 4px 14px}
+.msg.theirs .msg-bubble{background:rgba(26,107,255,0.1);border:1px solid var(--glass-b);border-radius:14px 14px 14px 4px}
+.msg-meta{font-size:9.5px;color:var(--muted);font-family:var(--mono)}
+.chat-input-row{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0}
+.chat-input{flex:1;padding:10px 14px;border-radius:10px;background:rgba(4,5,13,0.85);border:1px solid var(--glass-b);color:var(--text);font-size:13px;font-family:var(--f);transition:border-color .15s;resize:none;height:42px}
+.chat-input:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(26,107,255,0.12)}
+.send-btn{width:42px;height:42px;border-radius:11px;background:var(--grad-btn);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s,transform .15s;box-shadow:0 4px 14px rgba(26,107,255,0.3)}
+.send-btn:hover{opacity:.85;transform:scale(1.05)}
+.no-conv{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--muted);gap:10px;font-size:13px}
+
+/* ── PROFS ── */
+.profs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:11px;margin-top:20px}
+.pc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:16px;padding:18px 16px;text-align:center;transition:border-color .2s,transform .2s,box-shadow .2s;cursor:pointer}
+.pc:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 28px rgba(26,107,255,0.09)}
+.pc-av{width:44px;height:44px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+.pc-name{font-size:12.5px;font-weight:800;margin-bottom:7px;letter-spacing:-.1px}
+.pc-tags{display:flex;flex-direction:column;gap:3px}
+.pc-tag{font-size:9.5px;font-weight:600;padding:3px 7px;border-radius:5px}
+.pc-msg-btn{margin-top:10px;width:100%;padding:7px;border-radius:8px;background:rgba(26,107,255,0.1);border:1px solid rgba(26,107,255,0.2);color:var(--cobaltL);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f);transition:all .15s}
+.pc-msg-btn:hover{background:rgba(26,107,255,0.2)}
+
+/* ── SHARE ── */
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sh-pad{padding:24px}
+.sh-h{font-size:15px;font-weight:800;margin-bottom:6px;letter-spacing:-.2px}
+.sh-d{font-size:12.5px;color:var(--soft);margin-bottom:18px;line-height:1.6}
+.lnk-box{background:rgba(4,5,13,0.75);backdrop-filter:blur(10px);border:1px solid var(--glass-b);border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.lnk-txt{flex:1;font-size:10.5px;color:var(--soft);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-btn{padding:6px 12px;border-radius:7px;background:var(--cobalt);color:#fff;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:var(--f);transition:opacity .15s;flex-shrink:0}
+.cp-btn:hover{opacity:.8}
+.sh-btns{display:flex;gap:9px}
+.sh-btn{flex:1;padding:10px;border-radius:10px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:var(--f);transition:all .15s}
+.sh-btn:hover{opacity:.82;transform:translateY(-1px)}
+.how{margin-top:16px;padding:14px;background:rgba(4,5,13,0.6);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:10px}
+.how-h{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px}
+.how-list{list-style:none;counter-reset:c}
+.how-list li{counter-increment:c;font-size:12px;color:var(--soft);padding:4px 0;display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.how-list li::before{content:counter(c);min-width:19px;height:19px;border-radius:50%;background:rgba(26,107,255,0.1);border:1px solid rgba(26,107,255,0.2);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:var(--cobaltL);flex-shrink:0}
+.inf-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.inf-item{background:rgba(4,5,13,0.6);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+.inf-lbl{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.inf-val{font-size:12px;font-weight:700}
+.notif-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:11px;background:rgba(26,107,255,0.08);border:1px solid rgba(26,107,255,0.2);margin-bottom:14px}
+.notif-btn{margin-left:auto;padding:7px 14px;border-radius:8px;background:var(--grad-btn);border:none;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--f);transition:opacity .15s;flex-shrink:0}
+.notif-btn:hover{opacity:.82}
+.notif-btn.enabled{background:rgba(45,212,160,0.15);color:var(--green);border:1px solid rgba(45,212,160,0.3)}
+
+/* ── PROFIL / LOGIN ── */
+.login-overlay{position:fixed;inset:0;z-index:500;background:rgba(4,5,13,0.95);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:360px;background:var(--glass);backdrop-filter:blur(30px);border:1px solid var(--glass-b);border-radius:20px;padding:32px 28px;text-align:center}
+.login-logo{width:56px;height:56px;border-radius:16px;background:var(--grad-btn);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;box-shadow:0 0 24px rgba(26,107,255,0.4)}
+.login-title{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--soft);margin-bottom:24px;line-height:1.5}
+.login-fi{width:100%;padding:11px 14px;border-radius:10px;background:rgba(4,5,13,0.9);border:1px solid var(--glass-b);color:var(--text);font-size:14px;font-family:var(--f);margin-bottom:10px;transition:border-color .15s}
+.login-fi:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(26,107,255,0.14)}
+.login-btn{width:100%;padding:12px;border-radius:11px;background:var(--grad-btn);color:#fff;font-weight:800;font-size:14px;border:none;cursor:pointer;font-family:var(--f);transition:opacity .15s,transform .15s;box-shadow:0 4px 20px rgba(26,107,255,0.3);margin-top:4px}
+.login-btn:hover{opacity:.86;transform:translateY(-1px)}
+.login-sep{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:11px}
+.login-sep::before,.login-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.login-delegate{width:100%;padding:11px;border-radius:11px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.25);color:var(--gold);font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--f);transition:all .15s}
+.login-delegate:hover{background:rgba(255,215,0,0.14)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;background:rgba(13,16,34,0.94);backdrop-filter:blur(20px);border:1px solid var(--glass-b);border-radius:12px;padding:12px 16px;font-size:13px;font-weight:600;z-index:9999;transform:translateY(14px);opacity:0;transition:all .25s;box-shadow:0 12px 40px rgba(0,0,0,0.7);display:flex;align-items:center;gap:10px;max-width:320px}
+.toast.on{transform:translateY(0);opacity:1}
+.t-bar{width:3px;height:18px;border-radius:2px;flex-shrink:0;box-shadow:0 0 8px}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;z-index:600;background:rgba(4,5,13,0.8);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.modal{background:rgba(10,12,28,0.98);backdrop-filter:blur(30px);border:1px solid var(--glass-b);border-radius:18px;padding:28px;width:100%;max-width:400px;animation:pageIn .3s ease}
+.modal-title{font-size:16px;font-weight:800;margin-bottom:16px;letter-spacing:-.3px}
+.modal-close{float:right;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;margin-top:-2px;transition:color .15s}
+.modal-close:hover{color:var(--text)}
+
+/* ── DARK / LIGHT MODE ── */
+body.light{
+  --bg:#F0F2FF; --s1:#E8EAFF; --s2:#DDE0FF;
+  --card:rgba(255,255,255,0.8); --card-s:#fff;
+  --border:rgba(26,107,255,0.15); --border2:rgba(26,107,255,0.3);
+  --text:#0D1022; --soft:#4A5580; --muted:#9AA3CC;
+  --glass:rgba(255,255,255,0.65); --glass-b:rgba(26,107,255,0.18);
+}
+body.light .topbar{background:rgba(240,242,255,0.92)}
+body.light .overlay-panel{background:rgba(235,237,255,0.97)}
+body.light .fi,body.light .fsel,body.light .fta{background:rgba(255,255,255,0.9);color:var(--text)}
+body.light .msg.theirs .msg-bubble{background:rgba(26,107,255,0.08);color:var(--text)}
+body.light .cal-day{background:rgba(255,255,255,0.5)}
+body.light .cal-day.today{background:rgba(26,107,255,0.12)}
+
+/* ── CALENDAR ── */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cal-nav-title{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.cal-nav-btn{width:32px;height:32px;border-radius:8px;background:var(--glass);border:1px solid var(--glass-b);color:var(--text);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cal-nav-btn:hover{background:rgba(26,107,255,0.15);border-color:var(--border2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{font-size:9px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.5px}
+.cal-day{min-height:72px;border-radius:10px;padding:6px 7px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .15s;position:relative}
+.cal-day:hover{border-color:var(--border2);background:rgba(26,107,255,0.08)}
+.cal-day.today{border-color:rgba(26,107,255,0.5);background:rgba(26,107,255,0.1);box-shadow:0 0 12px rgba(26,107,255,0.1)}
+.cal-day.other-month{opacity:.35}
+.cal-day.has-event::after{content:'';position:absolute;bottom:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--cobalt)}
+.cal-dn{font-size:11px;font-weight:700;margin-bottom:3px}
+.cal-day.today .cal-dn{color:var(--cobaltL)}
+.cal-ev{font-size:8.5px;font-weight:700;padding:2px 5px;border-radius:4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.cal-layout{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.ev-panel{padding:20px}
+.ev-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:14px}
+.ev-item{background:rgba(4,5,13,0.5);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;position:relative;overflow:hidden;transition:border-color .15s}
+.ev-item:hover{border-color:var(--border2)}
+.ev-stripe{width:3px;border-radius:2px;flex-shrink:0;align-self:stretch}
+.ev-body{flex:1}
+.ev-name{font-size:12.5px;font-weight:700;margin-bottom:3px}
+.ev-meta{font-size:10.5px;color:var(--soft)}
+.ev-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:12px;transition:color .15s;flex-shrink:0;margin-top:1px}
+.ev-del:hover{color:var(--red)}
+.add-ev-btn{width:100%;padding:9px;border-radius:9px;background:var(--grad-btn);border:none;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;font-family:var(--f);transition:opacity .15s;box-shadow:0 4px 14px rgba(26,107,255,0.25);margin-top:4px}
+.add-ev-btn:hover{opacity:.85}
+.ev-type-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:3px}
+
+/* ── NOTES ── */
+.notes-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.subject-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:14px;padding:18px;transition:border-color .2s,transform .15s}
+.subject-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.sc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sc-name{font-size:13px;font-weight:800;letter-spacing:-.1px}
+.sc-code{font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;font-family:var(--mono)}
+.sc-avg{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.sc-avg-lbl{font-size:10px;color:var(--soft);font-weight:600;margin-bottom:12px}
+.sc-bar-wrap{height:3px;border-radius:2px;background:rgba(26,107,255,0.1);margin-bottom:12px;overflow:hidden}
+.sc-bar{height:100%;border-radius:2px;transition:width .5s ease}
+.note-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.note-lbl{font-size:11px;color:var(--soft);flex:1}
+.note-val{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--text)}
+.note-input{width:60px;padding:4px 8px;border-radius:6px;background:rgba(4,5,13,0.8);border:1px solid var(--glass-b);color:var(--text);font-size:12px;font-family:var(--mono);text-align:center}
+.note-input:focus{outline:none;border-color:var(--cobalt)}
+.add-note-btn{font-size:10px;font-weight:700;color:var(--cobaltL);background:none;border:none;cursor:pointer;font-family:var(--f);padding:0;transition:opacity .15s}
+.add-note-btn:hover{opacity:.7}
+.global-avg-card{background:var(--grad-soft);border:1px solid var(--glass-b);border-radius:16px;padding:22px 24px;margin-bottom:20px;display:flex;align-items:center;gap:20px}
+.gav-num{font-size:42px;font-weight:800;letter-spacing:-1px;line-height:1}
+.gav-lbl{font-size:11px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.gav-mention{font-size:14px;font-weight:800;margin-top:4px}
+.coef-badge{font-size:10px;color:var(--muted);font-family:var(--mono)}
+
+/* ── DOCUMENTS ── */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+.doc-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:13px;padding:16px;transition:all .18s;cursor:pointer;position:relative}
+.doc-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,107,255,0.1)}
+.doc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:18px}
+.doc-name{font-size:12.5px;font-weight:700;margin-bottom:4px;word-break:break-word}
+.doc-meta{font-size:10px;color:var(--soft)}
+.doc-del{position:absolute;top:10px;right:10px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:13px;transition:color .15s;opacity:0}
+.doc-card:hover .doc-del{opacity:1}
+.doc-del:hover{color:var(--red)}
+.upload-zone{border:2px dashed var(--border2);border-radius:14px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:16px}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--cobalt);background:rgba(26,107,255,0.05)}
+.upload-icon{font-size:28px;margin-bottom:8px}
+.upload-text{font-size:13px;color:var(--soft);line-height:1.6}
+.upload-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.doc-filter-row{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.doc-filter{padding:5px 13px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--soft);background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;font-family:var(--f);transition:all .15s}
+.doc-filter:hover{color:var(--text)}
+.doc-filter.on{background:var(--grad-btn);color:#fff;border-color:transparent}
+
+/* ── SONDAGES ── */
+.poll-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.poll-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:14px;padding:18px;margin-bottom:12px;transition:border-color .2s}
+.poll-card:hover{border-color:var(--border2)}
+.poll-q{font-size:14px;font-weight:700;margin-bottom:14px;line-height:1.4}
+.poll-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;border:1px solid var(--border);margin-bottom:7px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.poll-opt:hover{border-color:var(--border2)}
+.poll-opt.voted{border-color:rgba(26,107,255,0.4);background:rgba(26,107,255,0.06)}
+.poll-opt-fill{position:absolute;left:0;top:0;bottom:0;background:rgba(26,107,255,0.08);border-radius:8px;transition:width .5s ease}
+.poll-opt-text{font-size:12.5px;font-weight:600;flex:1;position:relative;z-index:1}
+.poll-opt-pct{font-size:11px;font-weight:800;font-family:var(--mono);color:var(--cobaltL);position:relative;z-index:1}
+.poll-meta{font-size:10px;color:var(--muted);margin-top:8px;display:flex;gap:10px}
+.poll-author{color:var(--amber)}
+.create-poll-pad{padding:20px}
+.poll-choices{margin-bottom:12px}
+.choice-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.choice-input{flex:1;padding:8px 11px;border-radius:8px;background:rgba(4,5,13,0.8);border:1px solid var(--glass-b);color:var(--text);font-size:12.5px;font-family:var(--f);transition:border-color .15s}
+.choice-input:focus{outline:none;border-color:var(--cobalt)}
+.choice-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;transition:color .15s}
+.choice-del:hover{color:var(--red)}
+.add-choice-btn{font-size:11px;font-weight:700;color:var(--cobaltL);background:none;border:none;cursor:pointer;font-family:var(--f);padding:0;margin-bottom:14px;display:block}
+
+/* ── PROFIL ── */
+.profile-layout{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.profile-card{padding:24px;text-align:center}
+.profile-avatar-wrap{position:relative;width:80px;margin:0 auto 14px;cursor:pointer}
+.profile-av{width:80px;height:80px;border-radius:50%;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 0 20px rgba(26,107,255,0.3);overflow:hidden}
+.profile-av img{width:100%;height:100%;object-fit:cover}
+.profile-av-edit{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid var(--bg)}
+.profile-name{font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.profile-role{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:16px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.pstat{background:rgba(26,107,255,0.06);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.pstat-val{font-size:18px;font-weight:800;color:var(--cobaltL)}
+.pstat-lbl{font-size:9.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.profile-edit-form{padding:20px}
+.theme-toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(26,107,255,0.06);border:1px solid var(--border);margin-bottom:10px;cursor:pointer;transition:all .15s}
+.theme-toggle:hover{border-color:var(--border2)}
+.toggle-track{width:40px;height:22px;border-radius:11px;background:var(--muted);position:relative;transition:background .2s;flex-shrink:0}
+.toggle-track.on{background:var(--cobalt)}
+.toggle-thumb{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.toggle-track.on .toggle-thumb{transform:translateX(18px)}
+
+/* ── ABSENCES ── */
+.abs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.abs-stat{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:14px;padding:14px 16px;text-align:center}
+.abs-stat-val{font-size:22px;font-weight:800;margin-bottom:2px}
+.abs-stat-lbl{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.abs-list{margin-top:16px}
+.abs-item{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-b);border-radius:11px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+.abs-item:hover{border-color:var(--border2)}
+.abs-badge{padding:3px 9px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.3px;flex-shrink:0}
+.abs-badge.abs{background:rgba(240,64,96,0.15);color:var(--red);border:1px solid rgba(240,64,96,0.25)}
+.abs-badge.ret{background:rgba(240,160,32,0.12);color:var(--amber);border:1px solid rgba(240,160,32,0.2)}
+.abs-badge.just{background:rgba(45,212,160,0.1);color:var(--green);border:1px solid rgba(45,212,160,0.2)}
+.abs-info{flex:1}
+.abs-course{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.abs-date{font-size:10.5px;color:var(--soft);font-family:var(--mono)}
+.abs-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:12px;transition:color .15s}
+.abs-del:hover{color:var(--red)}
+
+/* ── TIMER POMODORO ── */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;padding:32px 20px}
+.timer-ring{position:relative;width:200px;height:200px;margin-bottom:24px}
+.timer-svg{transform:rotate(-90deg)}
+.timer-circle-bg{fill:none;stroke:rgba(26,107,255,0.1);stroke-width:8}
+.timer-circle{fill:none;stroke:url(#timerGrad);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .5s ease;stroke-dasharray:565}
+.timer-display{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-time{font-family:var(--mono);font-size:36px;font-weight:500;letter-spacing:2px}
+.timer-mode{font-size:10.5px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+.timer-btns{display:flex;gap:10px;margin-bottom:20px}
+.timer-btn{padding:10px 22px;border-radius:11px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--f);transition:all .15s;border:none}
+.timer-btn.start{background:var(--grad-btn);color:#fff;box-shadow:0 4px 16px rgba(26,107,255,0.3)}
+.timer-btn.start:hover{opacity:.85;transform:translateY(-1px)}
+.timer-btn.reset{background:var(--glass);color:var(--soft);border:1px solid var(--glass-b)}
+.timer-btn.reset:hover{color:var(--text);border-color:var(--border2)}
+.timer-modes{display:flex;gap:8px;margin-bottom:20px}
+.tm-btn{padding:7px 16px;border-radius:9px;font-size:12px;font-weight:600;color:var(--soft);background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;font-family:var(--f);transition:all .15s}
+.tm-btn:hover{color:var(--text)}
+.tm-btn.on{background:var(--grad-btn);color:#fff;border-color:transparent}
+.timer-sessions{font-size:12px;color:var(--soft);text-align:center}
+.timer-sessions span{color:var(--cobaltL);font-weight:700;font-family:var(--mono)}
+.timer-task{width:100%;max-width:280px;padding:9px 13px;border-radius:9px;background:rgba(4,5,13,0.8);border:1px solid var(--glass-b);color:var(--text);font-size:13px;font-family:var(--f);text-align:center;margin-bottom:14px}
+.timer-task:focus{outline:none;border-color:var(--cobalt)}
+.timer-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.timer-history{padding:20px}
+.th-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:14px}
+.th-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:rgba(26,107,255,0.05);border:1px solid var(--border);margin-bottom:7px}
+.th-dot{width:6px;height:6px;border-radius:50%;background:var(--cobalt);flex-shrink:0}
+.th-task{font-size:12px;font-weight:600;flex:1}
+.th-dur{font-size:10.5px;color:var(--soft);font-family:var(--mono)}
+
+@media(max-width:960px){.edt-grid,.rem-grid,.sh-grid,.cal-layout,.notes-layout,.poll-layout,.profile-layout,.timer-layout{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr 1fr}.msg-layout{grid-template-columns:1fr;height:auto}.abs-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main{padding:70px 14px 24px}.kpi-row{grid-template-columns:1fr}.profs-g{grid-template-columns:1fr 1fr}.hero-title{font-size:20px}.clock-hm{font-size:22px}.logo-sub{display:none}.abs-stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-box">
+    <div class="login-logo">G2</div>
+    <div class="login-title" id="login-title">GLT2 Phoenix</div>
+    <div class="login-sub" id="login-sub">Bienvenue dans l'espace numérique<br>de votre classe</div>
+    <input class="login-fi" id="login-name" placeholder="Ton prénom et nom..." maxlength="40">
+    <button class="login-btn" onclick="loginStudent()">Entrer dans la classe</button>
+    <div class="login-sep">ou</div>
+    <button class="login-delegate" onclick="showDelegateLogin()">Accès délégué</button>
+  </div>
+</div>
+
+<!-- DELEGATE PASSWORD MODAL -->
+<div class="modal-bg" id="delegate-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('delegate-modal')">✕</button>
+    <div class="modal-title">Accès délégué</div>
+    <div class="fg"><label class="fl">Prénom et nom</label><input class="fi" id="del-name" placeholder="Ton nom..."></div>
+    <div class="fg"><label class="fl">Code délégué</label><input class="fi" type="password" id="del-code" placeholder="Code secret..." onkeydown="if(event.key==='Enter')loginDelegate()"></div>
+    <button class="sub-btn gold" onclick="loginDelegate()">Se connecter comme délégué</button>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">Code par défaut : <span style="color:var(--gold);font-family:var(--mono)">GLT2-DELEGATE-2025</span></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="t-bar" id="t-bar"></div><span id="t-msg">OK</span></div>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar" style="display:none">
+  <div class="hamburger" id="hbg" onclick="toggleMenu()">
+    <div class="hb-line"></div><div class="hb-line"></div><div class="hb-line"></div>
+  </div>
+  <div class="topbar-logo">
+    <div class="logo-mark">G2</div>
+    <div class="logo-name" id="logo-name">GLT2</div>
+    <div class="logo-sep"></div>
+    <div class="logo-sub" id="logo-sub">Gestion Logistique & Transport</div>
+  </div>
+  <div class="topbar-right">
+    <div class="online-dot" id="online-dot" title="Connexion"></div>
+    <div class="live-clock" id="top-clock">00:00:00</div>
+  </div>
+</div>
+
+<!-- OVERLAY MENU -->
+<div class="overlay" id="overlay">
+  <div class="overlay-bd" onclick="closeMenu()"></div>
+  <div class="overlay-panel">
+    <div class="menu-header">
+      <div class="menu-avatar" id="menu-avatar" onclick="showProfile()">G2
+        <span class="avatar-crown" id="avatar-crown" style="display:none">👑</span>
+      </div>
+      <div>
+        <div class="menu-user-name" id="menu-uname">Étudiant</div>
+        <div class="menu-user-role" id="menu-urole" style="color:var(--cobaltL)">GLT2 · ESCOMEGE</div>
+      </div>
+    </div>
+    <div class="menu-nav">
+      <div class="msec-lbl">Navigation</div>
+      <div class="mi on" onclick="goPage('today',this)" id="mi-today">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <span class="mi-lbl">Aujourd'hui</span>
+      </div>
+      <div class="mi" onclick="goPage('edt',this)" id="mi-edt">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <span class="mi-lbl">Emploi du temps</span>
+      </div>
+      <div class="mi" onclick="goPage('rem',this)" id="mi-rem">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+        <span class="mi-lbl">Rappels</span>
+        <span class="mi-cnt" id="mi-cnt" style="display:none">0</span>
+      </div>
+      <div class="mi" onclick="goPage('msg',this)" id="mi-msg">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <span class="mi-lbl">Messagerie</span>
+        <span class="mi-cnt" id="msg-cnt" style="display:none">0</span>
+      </div>
+      <div class="mi" onclick="goPage('profs',this)" id="mi-profs">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <span class="mi-lbl">Professeurs</span>
+      </div>
+      <div class="msec-lbl">Académique</div>
+      <div class="mi" onclick="goPage('cal',this)" id="mi-cal">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <span class="mi-lbl">Calendrier</span>
+      </div>
+      <div class="mi" onclick="goPage('notes',this)" id="mi-notes">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <span class="mi-lbl">Notes & Moyennes</span>
+      </div>
+      <div class="mi" onclick="goPage('docs',this)" id="mi-docs">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+        <span class="mi-lbl">Documents</span>
+      </div>
+      <div class="mi" onclick="goPage('polls',this)" id="mi-polls">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <span class="mi-lbl">Sondages</span>
+      </div>
+      <div class="msec-lbl">Personnel</div>
+      <div class="mi" onclick="goPage('profile',this)" id="mi-profile">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="mi-lbl">Mon Profil</span>
+      </div>
+      <div class="mi" onclick="goPage('abs',this)" id="mi-abs">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <span class="mi-lbl">Absences</span>
+      </div>
+      <div class="mi" onclick="goPage('timer',this)" id="mi-timer">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <span class="mi-lbl">Timer Pomodoro</span>
+      </div>
+      <div class="msec-lbl">App</div>
+      <div class="mi" onclick="goPage('share',this)" id="mi-share">
+        <div class="mi-ind"></div>
+        <div class="mi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <span class="mi-lbl">Partager</span>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <div class="conn-status">
+        <div class="cs-dot online" id="cs-dot"></div>
+        <div><div class="cs-text">Statut réseau</div><div class="cs-val" id="cs-val" style="color:var(--green)">En ligne · Firebase</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main-content" style="display:none">
+
+<!-- TODAY -->
+<div class="sec on" id="tab-today">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-date" id="h-date">—</div>
+        <div class="hero-title" id="h-title">Bonjour</div>
+        <div class="hero-next" id="h-next">Chargement...</div>
+      </div>
+      <div class="clock-block">
+        <div><span class="clock-hm" id="h-hm">00:00</span><span class="clock-s" id="h-s">:00</span></div>
+        <div class="clock-day" id="h-daylbl">—</div>
+      </div>
+    </div>
+    <div class="wkprog">
+      <div class="wkp-top"><span class="wkp-lbl">Progression semaine</span><span class="wkp-pct" id="wp-pct">0%</span></div>
+      <div class="wkp-bar"><div class="wkp-fill" id="wp-fill" style="width:0%"></div></div>
+      <div class="wkp-days" id="wp-days"></div>
+    </div>
+    <div class="b-pills" id="b-pills"></div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(26,107,255,0.1)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4D8FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><div><div class="kpi-lbl">Matières</div><div class="kpi-val">12</div><div class="kpi-sub" id="kpi-semester" style="color:var(--cobaltL)">S2 · 2025-26</div></div></div>
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(45,212,160,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="kpi-lbl">Rappels actifs</div><div class="kpi-val" id="kpi-rem">0</div><div class="kpi-sub" style="color:var(--green)">en attente</div></div></div>
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(240,160,32,0.08)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0A020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="kpi-lbl">Professeurs</div><div class="kpi-val">11</div><div class="kpi-sub" style="color:var(--amber)">intervenants</div></div></div>
+  </div>
+  <div class="sub-lbl">Cours du jour</div>
+  <div id="today-list" style="margin-bottom:24px"></div>
+  <div class="sub-lbl">Rappels urgents</div>
+  <div id="urg-list"></div>
+</div>
+
+<!-- EDT -->
+<div class="sec" id="tab-edt">
+  <div class="pg-title">Emploi du temps</div>
+  <div class="days-row">
+    <button class="db on" onclick="sd('Lundi',this)">Lundi</button>
+    <button class="db" onclick="sd('Mardi',this)">Mardi</button>
+    <button class="db" onclick="sd('Mercredi',this)">Mercredi</button>
+    <button class="db" onclick="sd('Jeudi',this)">Jeudi</button>
+    <button class="db" onclick="sd('Vendredi',this)">Vendredi</button>
+    <button class="db" onclick="sd('Samedi',this)">Samedi</button>
+  </div>
+  <div class="edt-grid">
+    <div id="day-slots"></div>
+    <div class="gc"><div class="mini-panel"><div class="mini-title">Vue semaine</div><div id="wk-mini"></div><div class="leg-row" id="legend"></div></div></div>
+  </div>
+</div>
+
+<!-- RAPPELS -->
+<div class="sec" id="tab-rem">
+  <div class="pg-title">Rappels</div>
+  <div class="rem-tabs">
+    <button class="rt on" onclick="switchRTab('personal',this)">Mes rappels</button>
+    <button class="rt" onclick="switchRTab('shared',this)">Annonces classe <span id="shared-cnt-badge" style="display:inline-block;background:var(--gold);color:#000;border-radius:8px;font-size:9px;font-weight:800;padding:1px 6px;margin-left:4px;vertical-align:middle"></span></button>
+    <button class="rt gold-tab" id="delegate-tab" style="display:none" onclick="switchRTab('delegate',this)">Publier annonce</button>
+  </div>
+  <!-- Personal tab -->
+  <div id="rtab-personal">
+    <div class="rem-grid">
+      <div class="gc fp">
+        <div class="f-ttl">Nouveau rappel personnel</div>
+        <div class="fg"><label class="fl">Titre</label><input class="fi" id="r-t" placeholder="ex : Rendre le devoir de compta..."></div>
+        <div class="fg"><label class="fl">Matière</label><select class="fsel" id="r-s"><option value="">— Toutes matières —</option><option>GLT117 – Formation Bilingue I</option><option>GLT127 – Formation Bilingue II</option><option>GLT241 – Techniques Quantitatives</option><option>GLT242 – Comptabilité et TIC II</option><option>GLT243 – Gestion de la Chaîne Logistique</option><option>GLT244 – Gestion des Flux Logistiques</option><option>GLT245 – Travaux de Synthèse</option><option>BQF232 – Mathématiques et Informatique</option><option>CMN237 – Éducation Citoyenne</option><option>Informatique Appliquée</option><option>Expression Française</option><option>Entrepreneuriat et Marketing</option></select></div>
+        <div class="fg"><label class="fl">Description</label><textarea class="fta" id="r-d" placeholder="Détails..."></textarea></div>
+        <div class="f2">
+          <div class="fg" style="margin:0"><label class="fl">Date limite</label><input class="fi" type="date" id="r-dt"></div>
+          <div class="fg" style="margin:0"><label class="fl">Priorité</label><select class="fsel" id="r-p"><option value="normal">Normale</option><option value="high">Haute</option><option value="low">Basse</option></select></div>
+        </div>
+        <button class="sub-btn" onclick="addR()">Créer le rappel</button>
+      </div>
+      <div class="gc"><div class="rl-pad"><div class="rl-head"><div class="rl-ttl">Mes rappels</div><button class="rl-clr" onclick="clearDone()">Effacer terminés</button></div><div id="r-list"></div></div></div>
+    </div>
+  </div>
+  <!-- Shared tab -->
+  <div id="rtab-shared" style="display:none">
+    <div style="margin-bottom:12px"><span class="sync-badge"><span class="sync-dot"></span>Synchronisé en temps réel</span></div>
+    <div id="shared-list"></div>
+  </div>
+  <!-- Delegate publish tab -->
+  <div id="rtab-delegate" style="display:none">
+    <div class="rem-grid">
+      <div class="gc fp">
+        <div class="f-ttl" style="color:var(--gold)">Publier une annonce pour toute la classe</div>
+        <div class="fg"><label class="fl">Titre de l'annonce</label><input class="fi" id="d-t" placeholder="ex : DS Comptabilité lundi..."></div>
+        <div class="fg"><label class="fl">Matière</label><select class="fsel" id="d-s"><option value="">— Toutes matières —</option><option>GLT117 – Formation Bilingue I</option><option>GLT127 – Formation Bilingue II</option><option>GLT241 – Techniques Quantitatives</option><option>GLT242 – Comptabilité et TIC II</option><option>GLT243 – Gestion de la Chaîne Logistique</option><option>GLT244 – Gestion des Flux Logistiques</option><option>GLT245 – Travaux de Synthèse</option><option>BQF232 – Mathématiques et Informatique</option><option>CMN237 – Éducation Citoyenne</option></select></div>
+        <div class="fg"><label class="fl">Message</label><textarea class="fta" id="d-d" placeholder="Détails à communiquer à la classe..." style="min-height:80px"></textarea></div>
+        <div class="f2">
+          <div class="fg" style="margin:0"><label class="fl">Date limite</label><input class="fi" type="date" id="d-dt"></div>
+          <div class="fg" style="margin:0"><label class="fl">Priorité</label><select class="fsel" id="d-p"><option value="high">Urgente</option><option value="normal">Normale</option><option value="low">Info</option></select></div>
+        </div>
+        <button class="sub-btn gold" onclick="publishAnnouncement()">Publier à toute la classe</button>
+      </div>
+      <div class="gc"><div class="rl-pad"><div class="rl-head"><div class="rl-ttl" style="color:var(--gold)">Annonces publiées</div><div style="font-size:10px;color:var(--muted)">Visibles par tous</div></div><div id="delegate-list"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGERIE -->
+<div class="sec" id="tab-msg">
+  <div class="pg-title">Messagerie</div>
+  <div class="msg-layout">
+    <div>
+      <div class="sub-lbl">Conversations</div>
+      <div class="conv-list" id="conv-list"></div>
+    </div>
+    <div class="chat-panel" id="chat-panel">
+      <div class="no-conv" id="no-conv">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Sélectionne une conversation</span>
+      </div>
+      <div id="chat-active" style="display:none;flex-direction:column;height:100%">
+        <div class="chat-header">
+          <div class="chat-av" id="chat-av">?</div>
+          <div><div class="chat-name" id="chat-name">—</div><div class="chat-sub" id="chat-sub">—</div></div>
+          <div class="chat-online" id="chat-online-dot"></div>
+        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}">
+          <button class="send-btn" onclick="sendMsg()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFS -->
+<div class="sec" id="tab-profs">
+  <div class="pg-title">Corps professoral</div>
+  <p style="font-size:13px;color:var(--soft);margin-top:-12px">Clique sur un professeur pour lui envoyer un message.</p>
+  <div class="profs-g" id="profs-g"></div>
+</div>
+
+<!-- SHARE -->
+<div class="sec" id="tab-share">
+  <div class="pg-title">Partager & Paramètres</div>
+  <div class="notif-banner">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D8FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    <div><div style="font-size:13px;font-weight:700">Notifications push</div><div style="font-size:11px;color:var(--soft)" id="notif-status">Reçois les annonces même app fermée</div></div>
+    <button class="notif-btn" id="notif-btn" onclick="toggleNotifications()">Activer</button>
+  </div>
+  <div class="sh-grid">
+    <div class="gc sh-pad">
+      <div class="sh-h">Partager l'application</div>
+      <div class="sh-d">Envoie ce fichier à tes camarades. L'app se connecte automatiquement à Firebase pour synchroniser les annonces.</div>
+      <div class="lnk-box"><span class="lnk-txt">GLT2_Phoenix.html — Partage le fichier</span><button class="cp-btn" onclick="copyMsg()">Copier</button></div>
+      <div class="sh-btns">
+        <button class="sh-btn" onclick="shareWA()" style="background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.2);color:#25D366">WhatsApp</button>
+        <button class="sh-btn" onclick="dlApp()" style="background:var(--grad-btn);border:none;color:#fff;box-shadow:0 4px 14px rgba(26,107,255,0.28)">Télécharger</button>
+      </div>
+      <div class="how">
+        <div class="how-h">Comment ça marche</div>
+        <ol class="how-list">
+          <li>Chaque personne télécharge et ouvre le fichier .html</li>
+          <li>L'app se connecte automatiquement à Firebase</li>
+          <li>Les annonces du délégué sont visibles par tous en temps réel</li>
+          <li>Chacun a ses propres rappels personnels</li>
+        </ol>
+      </div>
+    </div>
+    <div class="gc sh-pad">
+      <div class="sh-h">Infos de la classe</div>
+      <div class="sh-d" id="school-info-desc">Informations officielles.</div>
+      <div class="inf-grid">
+        <div class="inf-item"><div class="inf-lbl">École</div><div class="inf-val" id="inf-school" style="font-size:11px">—</div></div>
+        <div class="inf-item"><div class="inf-lbl">Filière</div><div class="inf-val">Gestion</div></div>
+        <div class="inf-item"><div class="inf-lbl">Spécialité</div><div class="inf-val">GLT</div></div>
+        <div class="inf-item"><div class="inf-lbl">Niveau</div><div class="inf-val" id="inf-level">—</div></div>
+        <div class="inf-item"><div class="inf-lbl">Semestre</div><div class="inf-val" id="inf-sem">—</div></div>
+        <div class="inf-item"><div class="inf-lbl">Cycle</div><div class="inf-val" id="inf-cycle">—</div></div>
+        <div class="inf-item"><div class="inf-lbl">Dir. académique</div><div class="inf-val" id="inf-dir" style="font-size:10px">—</div></div>
+        <div class="inf-item"><div class="inf-lbl">Chef établ.</div><div class="inf-val" id="inf-head" style="font-size:10px">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CALENDRIER -->
+<div class="sec" id="tab-cal">
+  <div class="pg-title">Calendrier</div>
+  <div class="cal-layout">
+    <div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="calNav(-1)">&#8592;</button>
+        <div class="cal-nav-title" id="cal-title">—</div>
+        <button class="cal-nav-btn" onclick="calNav(1)">&#8594;</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="gc ev-panel">
+      <div class="ev-title">Événements du mois</div>
+      <div class="fg"><label class="fl">Titre</label><input class="fi" id="ev-t" placeholder="ex : DS Comptabilité..."></div>
+      <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="ev-d"></div>
+      <div class="f2">
+        <div class="fg" style="margin:0">
+          <label class="fl">Type</label>
+          <select class="fsel" id="ev-type">
+            <option value="exam">Examen / DS</option>
+            <option value="devoir">Devoir à rendre</option>
+            <option value="event">Événement</option>
+            <option value="holiday">Congé</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0"><label class="fl">Matière</label>
+          <select class="fsel" id="ev-s"><option value="">—</option><option>GLT117</option><option>GLT127</option><option>GLT241</option><option>GLT242</option><option>GLT243</option><option>GLT244</option><option>GLT245</option><option>BQF232</option><option>CMN237</option></select>
+        </div>
+      </div>
+      <button class="add-ev-btn" onclick="addEvent()">Ajouter l'événement</button>
+      <div style="margin-top:18px"><div class="ev-title">Prochains événements</div><div id="ev-list"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="sec" id="tab-notes">
+  <div class="pg-title">Notes & Moyennes</div>
+  <div class="global-avg-card">
+    <div>
+      <div style="font-size:10px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Moyenne générale</div>
+      <div class="gav-num" id="gav-num">—</div>
+      <div class="gav-mention" id="gav-mention" style="color:var(--cobaltL)">Aucune note</div>
+    </div>
+    <div style="flex:1;padding-left:20px">
+      <div style="font-size:11px;color:var(--soft);margin-bottom:8px">Répartition par matière</div>
+      <div id="gav-bars"></div>
+    </div>
+    <div style="text-align:right">
+      <div class="coef-badge">Coefficients GLT2 S2</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px" id="gav-subtitle">— matières</div>
+    </div>
+  </div>
+  <div class="notes-layout" id="notes-grid"></div>
+</div>
+
+<!-- DOCUMENTS -->
+<div class="sec" id="tab-docs">
+  <div class="pg-title">Documents & Fiches</div>
+  <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+    <input type="file" id="file-input" style="display:none" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg" onchange="handleFiles(this.files)">
+    <div class="upload-icon">&#128196;</div>
+    <div class="upload-text">Glisse tes fichiers ici ou clique pour parcourir</div>
+    <div class="upload-sub">PDF, Word, PowerPoint, Excel, images — max 5MB par fichier</div>
+  </div>
+  <div class="doc-filter-row">
+    <button class="doc-filter on" onclick="filterDocs('all',this)">Tous</button>
+    <button class="doc-filter" onclick="filterDocs('pdf',this)">PDF</button>
+    <button class="doc-filter" onclick="filterDocs('doc',this)">Word</button>
+    <button class="doc-filter" onclick="filterDocs('ppt',this)">PowerPoint</button>
+    <button class="doc-filter" onclick="filterDocs('img',this)">Images</button>
+  </div>
+  <div class="doc-grid" id="doc-grid"></div>
+</div>
+
+<!-- SONDAGES -->
+<div class="sec" id="tab-polls">
+  <div class="pg-title">Sondages</div>
+  <div class="poll-layout">
+    <div>
+      <div class="sub-lbl">Sondages actifs</div>
+      <div id="polls-list"></div>
+    </div>
+    <div class="gc create-poll-pad" id="create-poll-section">
+      <div class="f-ttl" id="poll-form-title">Créer un sondage</div>
+      <div class="fg"><label class="fl">Question</label><input class="fi" id="poll-q" placeholder="ex : Quel jour pour la révision collective ?"></div>
+      <div class="poll-choices" id="poll-choices">
+        <label class="fl">Choix</label>
+        <div id="choices-wrap">
+          <div class="choice-row"><input class="choice-input" placeholder="Choix 1..."><button class="choice-del" onclick="delChoice(this)">✕</button></div>
+          <div class="choice-row"><input class="choice-input" placeholder="Choix 2..."><button class="choice-del" onclick="delChoice(this)">✕</button></div>
+        </div>
+        <button class="add-choice-btn" onclick="addChoice()">+ Ajouter un choix</button>
+      </div>
+      <button class="sub-btn" onclick="createPoll()" id="create-poll-btn">Publier le sondage</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div class="sec" id="tab-profile">
+  <div class="pg-title">Mon Profil</div>
+  <div class="profile-layout">
+    <div class="gc profile-card">
+      <div class="profile-avatar-wrap" onclick="document.getElementById('avatar-input').click()">
+        <div class="profile-av" id="profile-av-display">?</div>
+        <div class="profile-av-edit">&#9998;</div>
+        <input type="file" id="avatar-input" style="display:none" accept="image/*" onchange="loadAvatar(this)">
+      </div>
+      <div class="profile-name" id="pf-name">—</div>
+      <div class="profile-role" id="pf-role">Étudiant</div>
+      <div class="profile-stats">
+        <div class="pstat"><div class="pstat-val" id="pf-rem-count">0</div><div class="pstat-lbl">Rappels</div></div>
+        <div class="pstat"><div class="pstat-val" id="pf-abs-count">0</div><div class="pstat-lbl">Absences</div></div>
+        <div class="pstat"><div class="pstat-val" id="pf-avg">—</div><div class="pstat-lbl">Moyenne</div></div>
+        <div class="pstat"><div class="pstat-val" id="pf-sessions">0</div><div class="pstat-lbl">Sessions</div></div>
+      </div>
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <div>
+          <div style="font-size:12.5px;font-weight:700">Mode clair / sombre</div>
+          <div style="font-size:10.5px;color:var(--soft);margin-top:1px">Thème de l'interface</div>
+        </div>
+        <div class="toggle-track" id="theme-track"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+    <div class="gc profile-edit-form">
+      <div class="f-ttl">Informations personnelles</div>
+      <div class="fg"><label class="fl">Prénom et nom</label><input class="fi" id="pf-edit-name" placeholder="Ton nom complet..."></div>
+      <div class="fg"><label class="fl">Numéro de téléphone</label><input class="fi" id="pf-phone" placeholder="ex : 6XXXXXXXX"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="pf-email" placeholder="email@exemple.com" type="email"></div>
+      <div class="fg"><label class="fl">Groupe / Sous-groupe</label><input class="fi" id="pf-group" placeholder="ex : Groupe A..."></div>
+      <div class="fg"><label class="fl">Objectif de moyenne</label><input class="fi" id="pf-goal" placeholder="ex : 14/20" type="number" min="0" max="20" step="0.5"></div>
+      <button class="sub-btn" onclick="saveProfile()">Sauvegarder le profil</button>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="f-ttl">Zone de danger</div>
+        <button onclick="logoutUser()" style="width:100%;padding:10px;border-radius:9px;background:rgba(240,64,96,0.1);border:1px solid rgba(240,64,96,0.25);color:var(--red);font-weight:700;font-size:13px;cursor:pointer;font-family:var(--f);transition:all .15s">Se déconnecter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABSENCES -->
+<div class="sec" id="tab-abs">
+  <div class="pg-title">Suivi des absences</div>
+  <div class="abs-stats">
+    <div class="abs-stat"><div class="abs-stat-val" id="abs-total" style="color:var(--red)">0</div><div class="abs-stat-lbl">Absences</div></div>
+    <div class="abs-stat"><div class="abs-stat-val" id="abs-ret" style="color:var(--amber)">0</div><div class="abs-stat-lbl">Retards</div></div>
+    <div class="abs-stat"><div class="abs-stat-val" id="abs-just" style="color:var(--green)">0</div><div class="abs-stat-lbl">Justifiées</div></div>
+    <div class="abs-stat"><div class="abs-stat-val" id="abs-hrs" style="color:var(--cobaltL)">0h</div><div class="abs-stat-lbl">Heures perdues</div></div>
+  </div>
+  <div class="rem-grid">
+    <div class="gc fp">
+      <div class="f-ttl">Déclarer une absence</div>
+      <div class="fg"><label class="fl">Cours concerné</label>
+        <select class="fsel" id="abs-course"><option value="">— Choisir un cours —</option><option>GLT117 – Formation Bilingue I</option><option>GLT127 – Formation Bilingue II</option><option>GLT241 – Techniques Quantitatives</option><option>GLT242 – Comptabilité et TIC II</option><option>GLT243 – Gestion de la Chaîne Logistique</option><option>GLT244 – Gestion des Flux Logistiques</option><option>GLT245 – Travaux de Synthèse</option><option>BQF232 – Mathématiques et Informatique</option><option>CMN237 – Éducation Citoyenne</option></select>
+      </div>
+      <div class="f2">
+        <div class="fg" style="margin:0"><label class="fl">Date</label><input class="fi" type="date" id="abs-date"></div>
+        <div class="fg" style="margin:0"><label class="fl">Type</label>
+          <select class="fsel" id="abs-type"><option value="abs">Absence</option><option value="ret">Retard</option></select>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:10px"><label class="fl">Justification</label><input class="fi" id="abs-just-text" placeholder="ex : Maladie, transport..."></div>
+      <button class="sub-btn" onclick="addAbsence()">Enregistrer</button>
+    </div>
+    <div class="gc"><div class="rl-pad">
+      <div class="rl-head"><div class="rl-ttl">Historique</div><button class="rl-clr" onclick="clearAbsences()">Tout effacer</button></div>
+      <div id="abs-list"></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- TIMER POMODORO -->
+<div class="sec" id="tab-timer">
+  <div class="pg-title">Timer Pomodoro</div>
+  <div class="timer-layout">
+    <div class="gc">
+      <div class="timer-wrap">
+        <div class="timer-modes">
+          <button class="tm-btn on" onclick="setMode('work',this)">Travail · 25min</button>
+          <button class="tm-btn" onclick="setMode('short',this)">Pause courte · 5min</button>
+          <button class="tm-btn" onclick="setMode('long',this)">Pause longue · 15min</button>
+        </div>
+        <div class="timer-ring">
+          <svg class="timer-svg" width="200" height="200" viewBox="0 0 200 200">
+            <defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#0F52CC"/><stop offset="100%" style="stop-color:#1A6BFF"/></linearGradient></defs>
+            <circle class="timer-circle-bg" cx="100" cy="100" r="90"/>
+            <circle class="timer-circle" id="timer-circle" cx="100" cy="100" r="90"/>
+          </svg>
+          <div class="timer-display">
+            <div class="timer-time" id="timer-display">25:00</div>
+            <div class="timer-mode" id="timer-mode-lbl">Travail</div>
+          </div>
+        </div>
+        <input class="timer-task" id="timer-task" placeholder="Sur quoi travailles-tu ?">
+        <div class="timer-btns">
+          <button class="timer-btn start" id="timer-start-btn" onclick="toggleTimer()">Démarrer</button>
+          <button class="timer-btn reset" onclick="resetTimer()">Réinitialiser</button>
+        </div>
+        <div class="timer-sessions">Sessions complétées aujourd'hui : <span id="timer-sessions">0</span></div>
+      </div>
+    </div>
+    <div class="gc timer-history">
+      <div class="th-title">Historique des sessions</div>
+      <div id="timer-history-list"><div class="empty-s">Aucune session today.</div></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- FIREBASE CDN (compat v9 — accessible globalement, pas de module) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<!-- APP SCRIPT -->
+<script>
+// Alias compat → même API que le SDK modulaire
+function getDatabase(app) { return app.database(); }
+function ref(db, path) { return path ? db.ref(path) : db.ref(); }
+function set(refObj, val) { return refObj.set(val); }
+function push(refObj) { return refObj.push(); }
+function remove(refObj) { return refObj.remove(); }
+function onValue(refObj, cb) {
+  refObj.on('value', snap => cb(snap));
+  return () => refObj.off('value');
+}
+const serverTimestamp = firebase.database.ServerValue.TIMESTAMP;
+
+/* ── FIREBASE CONFIG ────────────────────────────── */
+// Firebase config — overridden by school-config.json if provided
+const firebaseConfig = {
+  apiKey: "AIzaSyCNP65GYFBOHh5F0sONGDqkMbg9IIfpimc",
+  authDomain: "glt2-phoenix.firebaseapp.com",
+  databaseURL: "https://glt2-phoenix-default-rtdb.firebaseio.com",
+  projectId: "glt2-phoenix",
+  storageBucket: "glt2-phoenix.firebasestorage.app",
+  messagingSenderId: "147464472716",
+  appId: "1:147464472716:web:cb011ad035fea3aa1953a9"
+};
+// VAPID now comes from school-config.json via window._VAPID
+// DELEGATE_CODE now comes from school-config.json via window._DELEGATE_CODE
+
+// ── VARIABLES GLOBALES (doivent être avant tout) ──
+let CFG = null;
+let PAL = {};
+let TT = {};
+let DAYS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const DM = {0:null,1:"Lundi",2:"Mardi",3:"Mercredi",4:"Jeudi",5:"Vendredi",6:"Samedi"};
+let PROFS = [];
+
+// ── FIREBASE INIT ──
+const fbApp = firebase.initializeApp(firebaseConfig);
+const db = fbApp.database();
+
+// ── CONFIG EMBARQUÉE (fallback si school-config.json absent) ──
+const EMBEDDED_CONFIG = {
+  school:{name:"ESCOMEGE",fullName:"École Supérieure de Commerce et de Gestion",appName:"GLT2 Phoenix",shortName:"GLT2",tagline:"Gestion Logistique & Transport",city:"Yaoundé",country:"Cameroun",cycle:"BTS",level:"Niveau II",semester:"S2 – 2025/26",className:"GLT2",academicDirector:"Pr NZONGANG Joseph",headmaster:"Mme NGOLODO Claire",specialty:"Gestion Logistique & Transport",domain:"Gestion",logoInitials:"G2",firebaseId:"glt2-phoenix"},
+  branding:{primaryColor:"#1A6BFF",primaryDark:"#0F52CC",primaryLight:"#4D8FFF",accentColor:"#2DD4A0",bgColor:"#04050D"},
+  security:{delegateCode:"GLT2-DELEGATE-2025",vapidKey:"BOBDrtb-nFLzedLrIKWClw283ZhfxnIOrMbKQIcJ6-DLAvp50-H7YH4zlNGLRWTTRat9I7oQsbj31z4djPy6YxM"},
+  subjects:[{code:"GLT243",name:"Gestion de la Chaîne Logistique",coef:3,color:"#1A6BFF"},{code:"GLT245",name:"Travaux de Synthèse",coef:3,color:"#2DD4A0"},{code:"GLT117",name:"Formation Bilingue I",coef:2,color:"#E8624A"},{code:"GLT127",name:"Formation Bilingue II",coef:2,color:"#E8624A"},{code:"GLT241",name:"Techniques Quantitatives",coef:3,color:"#7C5CF9"},{code:"GLT242",name:"Comptabilité et TIC II",coef:3,color:"#F0A020"},{code:"GLT244",name:"Gestion des Flux Logistiques",coef:2,color:"#D946B8"},{code:"BQF232",name:"Maths & Informatique",coef:2,color:"#00AEEF"},{code:"CMN237",name:"Éducation Citoyenne",coef:1,color:"#10C98A"},{code:"EXPR",name:"Expression Française",coef:2,color:"#A78BFA"},{code:"INFO",name:"Informatique Appliquée",coef:2,color:"#64748B"},{code:"ENTR",name:"Entrepreneuriat",coef:1,color:"#FB8C00"}],
+  professors:[{name:"Dr FEUKIA",initials:"FE",courses:["GLT243 – Logistique Internationale"],color:"#1A6BFF"},{name:"Dr NEMBOT",initials:"NE",courses:["GLT117 – Éco. Générale","GLT127 – EOE"],color:"#E8624A"},{name:"M. DATCHOUA",initials:"DA",courses:["GLT245 – Synthèse","GLT243 – Sys. Log.","GLT244 – Optim."],color:"#2DD4A0"},{name:"M. TCHUENTE",initials:"TC",courses:["GLT245 – Conditionnement"],color:"#7C5CF9"},{name:"M. FOSSO Joseph",initials:"FJ",courses:["GLT244 – Production"],color:"#D946B8"},{name:"M. TIBIZING",initials:"TI",courses:["GLT241 – Informatique","BQF232 – Informatique"],color:"#00AEEF"},{name:"M. ELOMBWE",initials:"EL",courses:["GLT127 – Expression Française"],color:"#A78BFA"},{name:"Dr NSOGA",initials:"NS",courses:["GLT241 – Probabilités et RO"],color:"#7C5CF9"},{name:"M. EFFALA",initials:"EF",courses:["GLT242 – Comptabilité analytique"],color:"#F0A020"},{name:"Dr NNAME",initials:"NN",courses:["GLT242 – Sys. d'info II","GLT117 – Anglais"],color:"#E8624A"},{name:"Mme SIGNE",initials:"SI",courses:["CMN237 – Éducation Citoyenne"],color:"#10C98A"}],
+  timetable:{Lundi:[{from:"8h30",to:"10h30",code:"GLT243",name:"Gestion de la Chaîne Logistique",topic:"Logistique Internationale",professor:"Dr FEUKIA"},{from:"12h00",to:"14h00",code:"GLT245",name:"Travaux de Synthèse et Opération Logistique",topic:"Travaux de Synthèse",professor:"M. DATCHOUA"}],Mardi:[{from:"7h30",to:"9h30",code:"GLT117",name:"Formation Bilingue I",topic:"Économie Générale",professor:"Dr NEMBOT"},{from:"9h30",to:"11h30",code:"GLT127",name:"Formation Bilingue II",topic:"EOE (A.250)",professor:"Dr NEMBOT"},{from:"12h00",to:"13h00",code:"GLT245",name:"Travaux de Synthèse",topic:"Conditionnement",professor:"M. TCHUENTE"},{from:"14h00",to:"16h00",code:"GLT244",name:"Gestion des Flux Logistiques",topic:"Production et Productique",professor:"M. FOSSO Joseph"}],Mercredi:[{from:"7h30",to:"9h30",code:"GLT241",name:"Techniques Quantitatives de Gestion",topic:"Informatique Appliquée",professor:"M. TIBIZING"},{from:"9h30",to:"11h30",code:"GLT127",name:"Formation Bilingue II",topic:"Expression Française",professor:"M. ELOMBWE"},{from:"12h00",to:"14h00",code:"GLT241",name:"Techniques Quantitatives I",topic:"Probabilités et RO",professor:"Dr NSOGA"}],Jeudi:[{from:"7h30",to:"9h30",code:"BQF232",name:"Mathématiques et Informatique",topic:"Informatique Appliquée",professor:"M. TIBIZING"},{from:"9h30",to:"11h30",code:"GLT242",name:"Comptabilité et TIC II",topic:"Comptabilité analytique",professor:"M. EFFALA"},{from:"12h00",to:"14h00",code:"GLT243",name:"Gestion de la Chaîne Logistique",topic:"Système Logistique",professor:"M. DATCHOUA"}],Vendredi:[{from:"7h30",to:"9h30",code:"GLT242",name:"Comptabilité et TIC II",topic:"Système d'information II",professor:"Dr NNAME"},{from:"9h30",to:"11h30",code:"GLT117",name:"Formation Bilingue I",topic:"Anglais (A.250)",professor:"Dr NNAME"},{from:"12h00",to:"14h00",code:"CMN237",name:"Éducation Citoyenne et Déontologie",topic:"Éducation citoyenne",professor:"Mme SIGNE"},{from:"15h00",to:"17h00",code:"GLT245",name:"Travaux de Synthèse",topic:"Travaux de Synthèse",professor:"M. DATCHOUA"}],Samedi:[{from:"7h30",to:"9h30",code:"GLT244",name:"Gestion des Flux Logistiques",topic:"Initiation à l'Optimisation",professor:"M. DATCHOUA"},{from:"9h30",to:"11h30",code:"GLT245",name:"Travaux de Synthèse",topic:"Tableau de Bord",professor:"M. DATCHOUA"},{from:"12h00",to:"13h00",code:"ENTR",name:"Entrepreneuriat et Marketing",topic:"Entrepreneuriat",professor:"—"}]},
+  workDays:["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"]
+};
+
+// ── BOOT : charge config puis démarre ──
+async function boot() {
+  try {
+    const res = await fetch('./school-config.json?v=' + Date.now());
+    if(res.ok) { CFG = await res.json(); }
+    else { CFG = EMBEDDED_CONFIG; }
+  } catch(e) {
+    CFG = EMBEDDED_CONFIG;
+  }
+  // applyConfig() is called inside initApp()
+  initApp();
+}
+boot();
+
+function initApp() {
+  // Apply school config first
+  if(CFG) applyConfig();
+
+/* ── DATA ────────────────────────────────────────── */
+/* ── CONFIG LOADED FROM school-config.json ── */
+let CFG = null;
+let PAL = {};
+let TT = {};
+let DAYS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const DM = {0:null,1:"Lundi",2:"Mardi",3:"Mercredi",4:"Jeudi",5:"Vendredi",6:"Samedi"};
+let PROFS = [];
+
+async function loadConfig() {
+  try {
+    const res = await fetch('./school-config.json?v=' + Date.now());
+    CFG = await res.json();
+    applyConfig();
+  } catch(e) {
+    console.warn('school-config.json non trouvé, utilisation config par défaut.', e);
+    CFG = getDefaultConfig();
+    applyConfig();
+  }
+}
+
+function applyConfig() {
+  const s = CFG.school;
+  const b = CFG.branding;
+
+  // ── CSS Variables (couleurs de marque) ──
+  const root = document.documentElement.style;
+  root.setProperty('--cobalt',  b.primaryColor);
+  root.setProperty('--cobaltD', b.primaryDark);
+  root.setProperty('--cobaltL', b.primaryLight);
+  root.setProperty('--grad-btn', `linear-gradient(135deg,${b.primaryDark} 0%,${b.primaryColor} 100%)`);
+  root.setProperty('--border',  hexToRgba(b.primaryColor, 0.12));
+  root.setProperty('--border2', hexToRgba(b.primaryColor, 0.26));
+  root.setProperty('--glow',    hexToRgba(b.primaryColor, 0.15));
+  root.setProperty('--glass-b', hexToRgba(b.primaryColor, 0.16));
+
+  // ── Meta tags ──
+  document.title = s.appName + ' — ' + s.name;
+  const mt = document.getElementById('meta-theme'); if(mt) mt.content = b.primaryColor;
+  const mat = document.getElementById('meta-app-title'); if(mat) mat.content = s.shortName;
+
+  // ── Login screen ──
+  const lt = document.getElementById('login-title'); if(lt) lt.textContent = s.appName;
+  const ls = document.getElementById('login-sub');
+  if(ls) ls.innerHTML = 'Bienvenue dans l'espace numérique<br>de la classe ' + s.className + ' — ' + s.name;
+
+  // ── Topbar logo ──
+  const ln = document.getElementById('logo-name'); if(ln) ln.textContent = s.className;
+  const lsub = document.getElementById('logo-sub'); if(lsub) lsub.textContent = s.tagline;
+
+  // ── School info panel ──
+  const sid = document.getElementById('school-info-desc');
+  if(sid) sid.textContent = 'Informations officielles ' + s.className + ' ' + s.level + '.';
+  const fields = { 'inf-school': s.name, 'inf-level': s.level, 'inf-sem': s.semester,
+    'inf-cycle': s.cycle, 'inf-dir': s.academicDirector, 'inf-head': s.headmaster };
+  Object.entries(fields).forEach(([id, val]) => { const el=document.getElementById(id); if(el) el.textContent=val||'—'; });
+
+  // ── KPI ──
+  const ks = document.getElementById('kpi-semester');
+  if(ks) ks.textContent = s.semester;
+
+  // ── Build PAL (palette couleurs matières) ──
+  PAL = {};
+  CFG.subjects.forEach(sub => { PAL[sub.code] = sub.color; });
+
+  // ── Build TT (emploi du temps) ──
+  TT = {};
+  if(CFG.timetable) {
+    Object.entries(CFG.timetable).forEach(([day, slots]) => {
+      TT[day] = slots.map(slot => ({
+        f: slot.from, t: slot.to, c: slot.code,
+        n: slot.name, e: slot.topic, w: slot.professor
+      }));
+    });
+  }
+
+  // ── Build DAYS ──
+  DAYS = CFG.workDays || ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+
+  // ── Build PROFS ──
+  PROFS = (CFG.professors||[]).map(p => ({
+    name: p.name, i: p.initials, c: p.courses, col: p.color
+  }));
+
+  // ── Firebase config ──
+  if(CFG.firebase) {
+    Object.assign(firebaseConfig, CFG.firebase);
+  }
+
+  // ── Security ──
+  if(CFG.security) {
+    window._DELEGATE_CODE = CFG.security.delegateCode;
+    window._VAPID = CFG.security.vapidKey;
+  }
+
+  // ── Notes subjects ──
+  if(CFG.subjects) {
+    window.SUBJECTS_NOTES = CFG.subjects.map(s => ({
+      code: s.code, name: s.name, coef: s.coef, col: s.color
+    }));
+    const gavSub = document.getElementById('gav-subtitle');
+    if(gavSub) gavSub.textContent = CFG.subjects.length + ' matières · ' + (CFG.school.level||'');
+  }
+
+  // ── Update subject dropdowns ──
+  updateSubjectDropdowns();
+
+  console.log('✅ Config chargée :', s.appName, '—', s.name);
+}
+
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function updateSubjectDropdowns() {
+  if(!CFG?.subjects) return;
+  const opts = '<option value="">— Toutes matières —</option>' +
+    CFG.subjects.map(s => `<option>${s.code} – ${s.name}</option>`).join('');
+  ['r-s','d-s','ev-s','abs-course'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = opts;
+  });
+}
+
+function getDefaultConfig() {
+  return {
+    school: { name:'École', fullName:'Mon École', appName:'Phoenix', shortName:'PHX',
+      tagline:'Espace Numérique', className:'Classe', cycle:'—', level:'—',
+      semester:'2025/26', academicDirector:'—', headmaster:'—', specialty:'—', domain:'—', logoInitials:'P', firebaseId:'phoenix' },
+    branding: { primaryColor:'#1A6BFF', primaryDark:'#0F52CC', primaryLight:'#4D8FFF', accentColor:'#2DD4A0', bgColor:'#04050D' },
+    firebase: {}, security: { delegateCode:'DELEGATE-2025', vapidKey:'' },
+    subjects:[], professors:[], timetable:{}, workDays:["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"]
+  };
+}
+const PC={high:{l:"Urgente",c:"#F04060"},normal:{l:"Normale",c:"#F0A020"},low:{l:"Info",c:"#2DD4A0"}};
+
+let USER = null; // {name, role: 'student'|'delegate', uid}
+let REM = JSON.parse(localStorage.getItem('glt2_v5_rem') || '[]');
+let sharedRems = [];
+let currentPage = 'today';
+let activeConvId = null;
+let msgUnsubscribes = {};
+
+/* ── UTILS ───────────────────────────────────────── */
+const cl = c => PAL[c] || '#1A6BFF';
+function uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+function stableUid() {
+  let id = localStorage.getItem('glt2_uid');
+  if (!id) { id = uid(); localStorage.setItem('glt2_uid', id); }
+  return id;
+}
+function ts() { return new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}); }
+function saveLocal() { localStorage.setItem('glt2_v5_rem', JSON.stringify(REM)); }
+function toast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  const bar = document.getElementById('t-bar');
+  document.getElementById('t-msg').textContent = msg;
+  const colors = { info: '#1A6BFF', success: '#2DD4A0', error: '#F04060', gold: '#FFD700' };
+  bar.style.background = colors[type] || colors.info;
+  bar.style.boxShadow = `0 0 8px ${colors[type] || colors.info}`;
+  t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 3000);
+}
+
+/* ── ONLINE STATUS ───────────────────────────────── */
+function setOnline(online) {
+  const dot = document.getElementById('online-dot');
+  const csDot = document.getElementById('cs-dot');
+  const csVal = document.getElementById('cs-val');
+  if (online) {
+    dot.className = 'online-dot';
+    csDot.className = 'cs-dot online';
+    csVal.style.color = 'var(--green)';
+    csVal.textContent = 'En ligne · Firebase';
+  } else {
+    dot.className = 'online-dot off';
+    csDot.className = 'cs-dot offline';
+    csVal.style.color = 'var(--red)';
+    csVal.textContent = 'Hors ligne · Cache local';
+  }
+}
+window.addEventListener('online', () => setOnline(true));
+window.addEventListener('offline', () => setOnline(false));
+setOnline(navigator.onLine);
+
+/* ── LOGIN ───────────────────────────────────────── */
+window.loginStudent = function() {
+  const name = document.getElementById('login-name').value.trim();
+  if (!name || name.length < 2) { toast('Entre ton prénom et nom.', 'error'); return; }
+  USER = { name, role: 'student', uid: stableUid() };
+  localStorage.setItem('glt2_v5_user', JSON.stringify(USER));
+  launchApp();
+};
+window.showDelegateLogin = function() {
+  document.getElementById('delegate-modal').classList.add('on');
+};
+window.loginDelegate = function() {
+  const name = document.getElementById('del-name').value.trim();
+  const code = document.getElementById('del-code').value.trim();
+  if (!name) { toast('Entre ton nom.', 'error'); return; }
+  if (code !== (window._DELEGATE_CODE || "DELEGATE-2025")) { toast('Code incorrect.', 'error'); return; }
+  USER = { name, role: 'delegate', uid: stableUid() };
+  localStorage.setItem('glt2_v5_user', JSON.stringify(USER));
+  closeModal('delegate-modal');
+  launchApp();
+};
+window.closeModal = function(id) { document.getElementById(id).classList.remove('on'); };
+
+function launchApp() {
+  document.getElementById('login-overlay').style.display = 'none';
+  document.getElementById('topbar').style.display = 'flex';
+  document.getElementById('main-content').style.display = 'block';
+  // Menu user info
+  document.getElementById('menu-uname').textContent = USER.name;
+  if (USER.role === 'delegate') {
+    document.getElementById('menu-urole').textContent = 'Délégué de classe';
+    document.getElementById('menu-urole').style.color = 'var(--gold)';
+    document.getElementById('menu-avatar').classList.add('gold');
+    document.getElementById('avatar-crown').style.display = 'block';
+    document.getElementById('delegate-tab').style.display = 'block';
+  } else {
+    document.getElementById('menu-urole').textContent = (CFG?.school?.className||'Classe') + ' · ' + (CFG?.school?.name||'École');
+  }
+  // Init everything
+  initClock();
+  renderToday();
+  renderPersonalRems();
+  renderProfs();
+  const todayName = DM[new Date().getDay()];
+  const defaultDay = todayName || 'Lundi';
+  const defaultBtn = Array.from(document.querySelectorAll('.db')).find(b => b.textContent.trim() === defaultDay) || document.querySelector('.db');
+  if (defaultBtn) { document.querySelectorAll('.db').forEach(b => b.classList.remove('on')); defaultBtn.classList.add('on'); }
+  sd(defaultDay, defaultBtn || document.querySelector('.db'));
+  renderWeek();
+  initConversations();
+  listenSharedRems();
+  registerSW();
+  document.getElementById('r-dt').value = new Date().toISOString().split('T')[0];
+  document.getElementById('d-dt').value = new Date().toISOString().split('T')[0];
+  updateRemCount();
+}
+
+/* ── AUTO LOGIN ──────────────────────────────────── */
+const savedUser = localStorage.getItem('glt2_v5_user');
+if (savedUser) { try { USER = JSON.parse(savedUser); } catch { localStorage.removeItem('glt2_v5_user'); } }
+
+/* ── CLOCK ───────────────────────────────────────── */
+function initClock() {
+  function tick() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    const ss = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('top-clock').textContent = `${hh}:${mm}:${ss}`;
+    document.getElementById('h-hm').textContent = `${hh}:${mm}`;
+    document.getElementById('h-s').textContent = `:${ss}`;
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+/* ── NAVIGATION ──────────────────────────────────── */
+window.goPage = function(id, menuItem) {
+  if (id === currentPage) { closeMenu(); return; }
+  const cur = document.getElementById('tab-' + currentPage);
+  const nxt = document.getElementById('tab-' + id);
+  cur.classList.add('leaving');
+  setTimeout(() => {
+    cur.classList.remove('on','leaving');
+    nxt.classList.add('on','entering');
+    setTimeout(() => nxt.classList.remove('entering'), 320);
+  }, 160);
+  document.querySelectorAll('.mi').forEach(m => m.classList.remove('on'));
+  menuItem.classList.add('on');
+  currentPage = id;
+  closeMenu();
+};
+window.toggleMenu = function() {
+  const o = document.getElementById('overlay');
+  const h = document.getElementById('hbg');
+  o.classList.toggle('open'); h.classList.toggle('open');
+};
+window.closeMenu = function() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+};
+
+/* ── TODAY ───────────────────────────────────────── */
+function renderToday() {
+  const now = new Date(), dn = DM[now.getDay()], h = now.getHours() + now.getMinutes()/60;
+  const ds = now.toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('h-date').textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
+  document.getElementById('h-daylbl').textContent = dn || 'Week-end';
+  document.getElementById('h-title').textContent = USER ? `Bonjour, ${USER.name.split(' ')[0]}` : 'Bonjour';
+  const slots = TT[dn] || [];
+  const next = slots.find(s => { const [hh] = s.f.replace('h',':').split(':').map(Number); return hh > h; });
+  document.getElementById('h-next').textContent = next ? `Prochain : ${next.n} à ${next.f}` : slots.length ? 'Tous les cours du jour sont terminés.' : 'Pas de cours aujourd\'hui.';
+  document.getElementById('b-pills').innerHTML = slots.map(s => `<div class="pill" style="background:${cl(s.c)}18;border-color:${cl(s.c)}35;color:${cl(s.c)}">${s.f} · ${s.c}</div>`).join('') || `<span style="font-size:12px;color:var(--muted)">Aucun cours</span>`;
+  document.getElementById('today-list').innerHTML = slots.length ? slots.map(s => CC(s, h)).join('') : `<div class="gc" style="padding:26px;text-align:center;color:var(--muted);font-size:13px">Aucun cours ce jour.</div>`;
+  const urg = REM.filter(r => !r.done && r.priority === 'high');
+  const shUr = sharedRems.filter(r => r.priority === 'high');
+  const allUrg = [...shUr.map(r=>({...r,_shared:true})), ...urg];
+  document.getElementById('urg-list').innerHTML = allUrg.length ? allUrg.map(r => RI(r, true)).join('') : `<div class="gc" style="padding:18px;text-align:center;color:var(--muted);font-size:13px">Aucun rappel urgent.</div>`;
+  renderWeekProg();
+}
+
+/* WEEK PROGRESS */
+function renderWeekProg() {
+  const dow = new Date().getDay();
+  const schoolDow = [1,2,3,4,5,6];
+  const idx = schoolDow.indexOf(dow);
+  const pct = idx === -1 ? (dow === 0 ? 100 : 0) : Math.round(((idx+1)/6)*100);
+  document.getElementById('wp-pct').textContent = pct + '%';
+  document.getElementById('wp-fill').style.width = pct + '%';
+  document.getElementById('wp-days').innerHTML = DAYS.map((d,i) => {
+    const dw = i+1;
+    const cls = dw === dow ? 'today' : dw < dow || dow === 0 ? 'past' : '';
+    return `<div class="wkp-d ${cls}"><div>${d.slice(0,3)}</div><div class="wkp-d-cnt">${(TT[d]||[]).length}c</div></div>`;
+  }).join('');
+}
+
+/* ── COURSE CARD ─────────────────────────────────── */
+function CC(s, currentH) {
+  const c = cl(s.c);
+  const [sf] = s.f.replace('h',':').split(':').map(Number);
+  const [st] = s.t.replace('h',':').split(':').map(Number);
+  const isNow = currentH !== undefined && sf <= currentH && currentH < st;
+  return `<div class="cc${isNow?' active-now':''}">
+    <div class="cc-bar" style="background:${c}"></div>
+    <div class="cc-in">
+      <div class="cc-t">${s.f}<br>${s.t}</div>
+      <div class="cc-info">
+        <div class="cc-name">${s.n}</div>
+        <div class="cc-ecue">${s.e}</div>
+        <div class="cc-who" style="color:${c}">${s.w}</div>
+      </div>
+      <div class="cc-right">
+        <div class="cc-code" style="background:${c}18;color:${c}">${s.c}</div>
+        ${isNow ? '<div class="cc-now">En cours</div>' : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── EDT ─────────────────────────────────────────── */
+window.sd = function(d, btn) {
+  document.querySelectorAll('.db').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+  const s = TT[d] || [];
+  document.getElementById('day-slots').innerHTML = s.length ? s.map(x => CC(x)).join('') : `<div style="text-align:center;padding:60px;color:var(--muted);font-size:13px">Pas de cours ce jour.</div>`;
+};
+function renderWeek() {
+  const HRS = ["7h30","8h30","9h30","10h30","11h30","12h00","13h00","14h00","15h00","16h00"];
+  let h = `<div class="mini"><div></div>`;
+  DAYS.forEach(d => h += `<div class="md">${d.slice(0,3)}</div>`);
+  HRS.forEach(hr => {
+    h += `<div class="mh">${hr}</div>`;
+    DAYS.forEach(d => { const s = TT[d]?.find(x => x.f === hr); h += s ? `<div class="ms f" style="background:${cl(s.c)}" title="${s.n}"><span>${s.c.replace('GLT','G')}</span></div>` : `<div class="ms"></div>`; });
+  });
+  h += '</div>';
+  document.getElementById('wk-mini').innerHTML = h;
+  const seen = new Set(), leg = [];
+  Object.values(TT).flat().forEach(s => { if (!seen.has(s.c)) { seen.add(s.c); leg.push(s); } });
+  document.getElementById('legend').innerHTML = leg.map(s => `<div class="leg-item"><div class="leg-dot" style="background:${cl(s.c)}"></div>${s.c}</div>`).join('');
+}
+
+/* ── RAPPELS PERSO ───────────────────────────────── */
+function RI(r, urg = false) {
+  const p = PC[r.priority] || PC.normal;
+  const ds = r.date ? new Date(r.date+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : '';
+  const ov = r.date && new Date(r.date) < new Date() && !r.done;
+  const isShared = r._shared || r.sharedBy;
+  return `<div class="ri${isShared?' shared-item':''}" style="opacity:${r.done?.5:1}">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:${p.c}"></div>
+    <div class="ri-chk" style="border-color:${r.done?'#2DD4A0':p.c};background:${r.done?'#2DD4A0':'transparent'}" onclick="toggleR('${r.id}')">${r.done?'✓':''}</div>
+    <div class="ri-body">
+      <div class="ri-tit" style="text-decoration:${r.done?'line-through':'none'};color:${r.done?'var(--muted)':'var(--text)'}">${isShared?'<span style="color:var(--gold);font-size:10px;margin-right:4px">Délégué</span>':''}${r.title}</div>
+      <div class="ri-meta">
+        ${r.subject?`<span class="ri-tag" style="background:${p.c}15;color:${p.c}">${r.subject.split('–')[0].trim()}</span>`:''}
+        <span class="ri-tag" style="background:${p.c}10;color:${p.c};font-size:9px">${p.l}</span>
+        ${ds?`<span class="ri-date" style="color:${ov?'var(--red)':'var(--soft)'}">${ov?'Dépassé · ':''}${ds}</span>`:''}
+      </div>
+      ${r.desc?`<div class="ri-desc">${r.desc}</div>`:''}
+      ${isShared&&r.author?`<div class="ri-author">Publié par ${r.author}</div>`:''}
+    </div>
+    ${!urg&&!isShared?`<button class="ri-del" onclick="delR('${r.id}')">✕</button>`:''}
+    ${!urg&&isShared&&USER?.role==='delegate'?`<button class="ri-del" onclick="delSharedR('${r.id}')">✕</button>`:''}
+  </div>`;
+}
+
+function renderPersonalRems() {
+  const el = document.getElementById('r-list');
+  if (!REM.length) { el.innerHTML = `<div class="empty-s">Aucun rappel.<br>Crée-en un depuis le formulaire.</div>`; return; }
+  const s = [...REM].sort((a,b) => { if(a.done!==b.done) return a.done?1:-1; const o={high:0,normal:1,low:2}; return o[a.priority]-o[b.priority]; });
+  el.innerHTML = s.map(r => RI(r)).join('');
+}
+
+function updateRemCount() {
+  const n = REM.filter(r => !r.done).length;
+  const h = REM.filter(r => !r.done && r.priority === 'high').length;
+  document.getElementById('kpi-rem').textContent = n;
+  const cnt = document.getElementById('mi-cnt');
+  cnt.textContent = h; cnt.style.display = h ? 'flex' : 'none';
+}
+
+window.addR = function() {
+  const t = document.getElementById('r-t').value.trim();
+  if (!t) { toast('Donne un titre au rappel.', 'error'); return; }
+  REM.unshift({ id: uid(), title: t, subject: document.getElementById('r-s').value, desc: document.getElementById('r-d').value.trim(), date: document.getElementById('r-dt').value, priority: document.getElementById('r-p').value, done: false });
+  saveLocal(); renderPersonalRems(); renderToday(); updateRemCount();
+  document.getElementById('r-t').value = ''; document.getElementById('r-d').value = ''; document.getElementById('r-p').value = 'normal';
+  toast('Rappel créé.', 'success');
+};
+window.toggleR = function(id) {
+  const r = REM.find(x => x.id === id); if (r) r.done = !r.done;
+  saveLocal(); renderPersonalRems(); renderToday(); updateRemCount();
+};
+window.delR = function(id) {
+  REM = REM.filter(x => x.id !== id);
+  saveLocal(); renderPersonalRems(); renderToday(); updateRemCount();
+  toast('Rappel supprimé.');
+};
+window.clearDone = function() {
+  REM = REM.filter(r => !r.done);
+  saveLocal(); renderPersonalRems();
+  toast('Rappels terminés supprimés.');
+};
+
+/* ── RAPPELS PARTAGÉS (FIREBASE) ─────────────────── */
+function listenSharedRems() {
+  const remRef = ref(db, 'shared_reminders');
+  onValue(remRef, snap => {
+    sharedRems = [];
+    const data = snap.val();
+    if (data) {
+      Object.entries(data).forEach(([key, val]) => sharedRems.push({ ...val, id: key }));
+      sharedRems.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    }
+    renderSharedRems();
+    renderDelegatePubList();
+    renderToday();
+    const badge = document.getElementById('shared-cnt-badge');
+    badge.textContent = sharedRems.length > 0 ? sharedRems.length : '';
+  });
+}
+
+function renderSharedRems() {
+  const el = document.getElementById('shared-list');
+  if (!sharedRems.length) { el.innerHTML = `<div class="empty-s">Aucune annonce du délégué pour l'instant.</div>`; return; }
+  el.innerHTML = sharedRems.map(r => RI(r)).join('');
+}
+
+function renderDelegatePubList() {
+  const el = document.getElementById('delegate-list');
+  if (!el) return;
+  if (!sharedRems.length) { el.innerHTML = `<div class="empty-s">Aucune annonce publiée.</div>`; return; }
+  el.innerHTML = sharedRems.map(r => RI(r)).join('');
+}
+
+window.publishAnnouncement = async function() {
+  if (USER?.role !== 'delegate') { toast('Accès refusé.', 'error'); return; }
+  const t = document.getElementById('d-t').value.trim();
+  if (!t) { toast('Donne un titre à l\'annonce.', 'error'); return; }
+  const remRef = ref(db, 'shared_reminders');
+  const newRef = push(remRef);
+  await set(newRef, {
+    title: t,
+    subject: document.getElementById('d-s').value,
+    desc: document.getElementById('d-d').value.trim(),
+    date: document.getElementById('d-dt').value,
+    priority: document.getElementById('d-p').value,
+    author: USER.name,
+    sharedBy: USER.uid,
+    createdAt: Date.now(),
+    done: false
+  });
+  document.getElementById('d-t').value = '';
+  document.getElementById('d-d').value = '';
+  document.getElementById('d-p').value = 'high';
+  toast('Annonce publiée à toute la classe !', 'gold');
+  // Send push notification
+  sendPushToAll(t, document.getElementById('d-s').value || 'GLT2');
+};
+
+window.delSharedR = async function(id) {
+  if (USER?.role !== 'delegate') return;
+  await remove(ref(db, `shared_reminders/${id}`));
+  toast('Annonce supprimée.', 'success');
+};
+
+function sendPushToAll(title, subject) {
+  // Push handled by Firebase Cloud Messaging — subscribers receive notification
+  // For demo: local notification if permission granted
+  if (Notification.permission === 'granted') {
+    new Notification(`${CFG?.school?.className||'École'} — ${subject}`, { body: title, icon: './icon-192.png' });
+  }
+}
+
+/* ── RAPPELS TABS ────────────────────────────────── */
+window.switchRTab = function(tab, btn) {
+  document.querySelectorAll('.rem-tabs .rt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('rtab-personal').style.display = tab === 'personal' ? 'block' : 'none';
+  document.getElementById('rtab-shared').style.display = tab === 'shared' ? 'block' : 'none';
+  document.getElementById('rtab-delegate').style.display = tab === 'delegate' ? 'block' : 'none';
+};
+
+/* ── MESSAGERIE (FIREBASE) ───────────────────────── */
+function initConversations() {
+  const list = document.getElementById('conv-list');
+  list.innerHTML = PROFS.map(p => `
+    <div class="conv-item" onclick="openConv('${p.name}','${p.i}','${p.col}','${p.c[0]}')" id="conv-${p.name.replace(/\s/g,'_')}">
+      <div class="conv-av" style="background:linear-gradient(135deg,${p.col}CC,${p.col}66)">${p.i}</div>
+      <div class="conv-info">
+        <div class="conv-name">${p.name}</div>
+        <div class="conv-last" id="clast-${p.name.replace(/\s/g,'_')}">Aucun message</div>
+      </div>
+    </div>`).join('');
+  // Listen for new messages on all convs
+  PROFS.forEach(p => listenConvPreview(p));
+}
+
+function listenConvPreview(prof) {
+  const convId = 'conv_' + prof.name.replace(/\s/g,'_');
+  const msgsRef = ref(db, `messages/${convId}`);
+  onValue(msgsRef, snap => {
+    const data = snap.val();
+    if (data) {
+      const msgs = Object.values(data);
+      const last = msgs[msgs.length - 1];
+      const el = document.getElementById('clast-' + prof.name.replace(/\s/g,'_'));
+      if (el) el.textContent = last.text.slice(0, 30) + (last.text.length > 30 ? '…' : '');
+    }
+  });
+}
+
+window.openConv = function(name, initials, color, course) {
+  activeConvId = 'conv_' + name.replace(/\s/g,'_');
+  // UI
+  document.querySelectorAll('.conv-item').forEach(c => c.classList.remove('on'));
+  document.getElementById('conv-' + name.replace(/\s/g,'_'))?.classList.add('on');
+  document.getElementById('no-conv').style.display = 'none';
+  const ca = document.getElementById('chat-active');
+  ca.style.display = 'flex';
+  document.getElementById('chat-av').textContent = initials;
+  document.getElementById('chat-av').style.background = `linear-gradient(135deg,${color}CC,${color}66)`;
+  document.getElementById('chat-name').textContent = name;
+  document.getElementById('chat-sub').textContent = course;
+  document.getElementById('chat-msgs').innerHTML = '';
+  // Listen for messages
+  if (msgUnsubscribes[activeConvId]) msgUnsubscribes[activeConvId]();
+  const msgsRef = ref(db, `messages/${activeConvId}`);
+  onValue(msgsRef, snap => {
+    const data = snap.val();
+    const el = document.getElementById('chat-msgs');
+    el.innerHTML = '';
+    if (data) {
+      Object.values(data).forEach(msg => {
+        const mine = msg.senderUid === USER?.uid || msg.sender === USER?.name;
+        el.innerHTML += `<div class="msg ${mine?'mine':'theirs'}">
+          <div class="msg-bubble">${msg.text}</div>
+          <div class="msg-meta">${mine?'Moi':'Prof'} · ${msg.time||''}</div>
+        </div>`;
+      });
+    }
+    el.scrollTop = el.scrollHeight;
+  });
+};
+
+window.sendMsg = async function() {
+  if (!activeConvId || !USER) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgsRef = ref(db, `messages/${activeConvId}`);
+  const newMsg = push(msgsRef);
+  await set(newMsg, {
+    text, sender: USER.name, senderUid: USER.uid,
+    role: USER.role, time: ts(), createdAt: Date.now()
+  });
+  input.value = '';
+};
+
+// Envoyer avec la touche Enter dans le chat
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey && document.activeElement?.id === 'chat-input') {
+    e.preventDefault();
+    window.sendMsg();
+  }
+});
+
+/* ── MSG FROM PROFS PAGE ─────────────────────────── */
+window.msgProf = function(name, initials, color, course) {
+  goPage('msg', document.getElementById('mi-msg'));
+  setTimeout(() => openConv(name, initials, color, course), 350);
+};
+
+/* ── PROFS ───────────────────────────────────────── */
+function renderProfs() {
+  document.getElementById('profs-g').innerHTML = PROFS.map(p => `
+    <div class="pc">
+      <div class="pc-av" style="background:linear-gradient(135deg,${p.col}CC,${p.col}55)">${p.i}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-tags">${p.c.map(c => `<span class="pc-tag" style="background:${p.col}18;color:${p.col}">${c}</span>`).join('')}</div>
+      <button class="pc-msg-btn" onclick="msgProf('${p.name}','${p.i}','${p.col}','${p.c[0]}')">Envoyer un message</button>
+    </div>`).join('');
+}
+
+/* ── NOTIFICATIONS PUSH ──────────────────────────── */
+window.toggleNotifications = async function() {
+  if (Notification.permission === 'granted') {
+    document.getElementById('notif-status').textContent = 'Notifications déjà activées';
+    document.getElementById('notif-btn').textContent = 'Activées';
+    document.getElementById('notif-btn').classList.add('enabled');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    toast('Notifications activées !', 'success');
+    document.getElementById('notif-status').textContent = 'Tu recevras les annonces du délégué';
+    document.getElementById('notif-btn').textContent = 'Activées';
+    document.getElementById('notif-btn').classList.add('enabled');
+    // Subscribe to push via service worker
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      try {
+        const sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: (window._VAPID || "")
+        });
+        await set(ref(db, `push_subs/${USER.uid}`), {
+          sub: JSON.stringify(sub),
+          name: USER.name,
+          ts: Date.now()
+        });
+      } catch(e) { console.log('Push sub:', e); }
+    }
+  } else {
+    toast('Permission refusée. Active les notifs dans les paramètres du navigateur.', 'error');
+  }
+};
+
+/* ── PWA SERVICE WORKER ──────────────────────────── */
+function registerSW() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      console.log('SW registered:', reg.scope);
+    }).catch(e => console.log('SW error:', e));
+  }
+}
+
+/* ── SHARE ───────────────────────────────────────── */
+window.copyMsg = function() {
+  navigator.clipboard.writeText('GLT2 Phoenix — ESCOMEGE\nApp de classe avec EDT, rappels synchronisés et messagerie profs.\nDemande-moi le fichier GLT2_Phoenix.html !').then(() => toast('Message copié.', 'success'));
+};
+window.shareWA = function() {
+  window.open(`https://wa.me/?text=${encodeURIComponent((CFG?.school?.appName||'Phoenix')+' — '+(CFG?.school?.name||'École')+' · App de classe avec EDT, rappels en temps réel et messagerie. Demande-moi le lien !')}`, '_blank');
+};
+window.dlApp = function() {
+  const a = document.createElement('a'); a.href = location.href; a.download = 'GLT2_Phoenix.html'; a.click();
+  toast('Téléchargement lancé.', 'success');
+};
+window.showProfile = function() { closeMenu(); goPage('profile', document.getElementById('mi-profile')); };
+
+// Override initNewFeatures call to work after login
+const _origLaunchApp = launchApp;
+launchApp = function() {
+  _origLaunchApp();
+  setTimeout(initNewFeatures, 300);
+};
+
+
+/* ══════════════════════════════════════════════════
+   NEW FEATURES JS
+   ══════════════════════════════════════════════════ */
+
+/* ── DARK / LIGHT MODE ──────────────────────────── */
+let isLight = localStorage.getItem('glt2_theme') === 'light';
+function applyTheme() {
+  document.body.classList.toggle('light', isLight);
+  const track = document.getElementById('theme-track');
+  if (track) track.classList.toggle('on', isLight);
+}
+window.toggleTheme = function() {
+  isLight = !isLight;
+  localStorage.setItem('glt2_theme', isLight ? 'light' : 'dark');
+  applyTheme();
+  toast(isLight ? 'Mode clair activé.' : 'Mode sombre activé.', 'info');
+};
+applyTheme();
+
+/* ── CALENDAR ───────────────────────────────────── */
+const EV_TYPES = {
+  exam:    { label: 'DS / Exam',   color: '#F04060' },
+  devoir:  { label: 'Devoir',      color: '#F0A020' },
+  event:   { label: 'Événement',   color: '#1A6BFF' },
+  holiday: { label: 'Congé',       color: '#2DD4A0' }
+};
+let calDate = new Date();
+let EVENTS = JSON.parse(localStorage.getItem('glt2_events') || '[]');
+
+function saveEvents() { localStorage.setItem('glt2_events', JSON.stringify(EVENTS)); }
+
+function renderCalendar() {
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  document.getElementById('cal-title').textContent = `${months[m]} ${y}`;
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m+1, 0).getDate();
+  const start = first === 0 ? 6 : first - 1;
+  const prevDays = new Date(y, m, 0).getDate();
+  const dows = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  // Previous month
+  for (let i = start - 1; i >= 0; i--) {
+    html += `<div class="cal-day other-month"><div class="cal-dn">${prevDays - i}</div></div>`;
+  }
+  const today = new Date();
+  for (let d = 1; d <= days; d++) {
+    const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvs = EVENTS.filter(e => e.date === dateStr);
+    const isToday = today.getDate()===d && today.getMonth()===m && today.getFullYear()===y;
+    html += `<div class="cal-day${isToday?' today':''}${dayEvs.length?' has-event':''}" onclick="calDayClick('${dateStr}')">
+      <div class="cal-dn">${d}</div>
+      ${dayEvs.slice(0,2).map(e => `<div class="cal-ev" style="background:${EV_TYPES[e.type]?.color||'#1A6BFF'}22;color:${EV_TYPES[e.type]?.color||'#1A6BFF'}">${e.title}</div>`).join('')}
+      ${dayEvs.length>2?`<div style="font-size:7.5px;color:var(--muted)">+${dayEvs.length-2}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  renderEventList();
+}
+
+window.calNav = function(dir) { calDate.setMonth(calDate.getMonth() + dir); renderCalendar(); };
+window.calDayClick = function(date) {
+  document.getElementById('ev-d').value = date;
+  document.getElementById('ev-t').focus();
+};
+window.addEvent = function() {
+  const t = document.getElementById('ev-t').value.trim();
+  const d = document.getElementById('ev-d').value;
+  if (!t || !d) { toast('Titre et date requis.', 'error'); return; }
+  EVENTS.push({ id: uid(), title: t, date: d, type: document.getElementById('ev-type').value, subject: document.getElementById('ev-s').value });
+  saveEvents(); renderCalendar();
+  document.getElementById('ev-t').value = '';
+  toast('Événement ajouté.', 'success');
+};
+window.delEvent = function(id) {
+  EVENTS = EVENTS.filter(e => e.id !== id);
+  saveEvents(); renderCalendar(); toast('Événement supprimé.');
+};
+function renderEventList() {
+  const today = new Date().toISOString().split('T')[0];
+  const upcoming = EVENTS.filter(e => e.date >= today).sort((a,b) => a.date.localeCompare(b.date)).slice(0,10);
+  const el = document.getElementById('ev-list');
+  if (!upcoming.length) { el.innerHTML = `<div class="empty-s" style="padding:20px">Aucun événement à venir.</div>`; return; }
+  el.innerHTML = upcoming.map(e => {
+    const c = EV_TYPES[e.type]?.color || '#1A6BFF';
+    const ds = new Date(e.date+'T12:00').toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+    return `<div class="ev-item">
+      <div class="ev-stripe" style="background:${c}"></div>
+      <div class="ev-body">
+        <div class="ev-name">${e.title}</div>
+        <div class="ev-meta">${ds}${e.subject?' · '+e.subject:''} · ${EV_TYPES[e.type]?.label||''}</div>
+      </div>
+      <button class="ev-del" onclick="delEvent('${e.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+/* ── NOTES & MOYENNES ───────────────────────────── */
+const SUBJECTS_NOTES = [
+  {code:'GLT243', name:'Gestion Chaîne Logistique', coef:3, col:'#1A6BFF'},
+  {code:'GLT245', name:'Travaux de Synthèse', coef:3, col:'#2DD4A0'},
+  {code:'GLT117', name:'Formation Bilingue I', coef:2, col:'#E8624A'},
+  {code:'GLT127', name:'Formation Bilingue II', coef:2, col:'#E8624A'},
+  {code:'GLT241', name:'Techniques Quantitatives', coef:3, col:'#7C5CF9'},
+  {code:'GLT242', name:'Comptabilité et TIC II', coef:3, col:'#F0A020'},
+  {code:'GLT244', name:'Gestion des Flux', coef:2, col:'#D946B8'},
+  {code:'BQF232', name:'Maths & Informatique', coef:2, col:'#00AEEF'},
+  {code:'CMN237', name:'Éducation Citoyenne', coef:1, col:'#10C98A'},
+  {code:'EXPR',   name:'Expression Française', coef:2, col:'#A78BFA'},
+  {code:'INFO',   name:'Informatique Appliquée', coef:2, col:'#64748B'},
+  {code:'ENTR',   name:'Entrepreneuriat', coef:1, col:'#FB8C00'},
+];
+let NOTES = JSON.parse(localStorage.getItem('glt2_notes') || '{}');
+function saveNotes() { localStorage.setItem('glt2_notes', JSON.stringify(NOTES)); }
+
+function calcAvg(grades) {
+  const valid = grades.filter(g => g !== '' && !isNaN(g));
+  if (!valid.length) return null;
+  return (valid.reduce((a,b) => a + parseFloat(b), 0) / valid.length).toFixed(2);
+}
+function calcGlobalAvg() {
+  let total = 0, totalCoef = 0;
+  SUBJECTS_NOTES.forEach(s => {
+    const grades = (NOTES[s.code] || []).filter(g => g !== '' && !isNaN(g)).map(Number);
+    if (grades.length) { const avg = grades.reduce((a,b)=>a+b,0)/grades.length; total += avg * s.coef; totalCoef += s.coef; }
+  });
+  return totalCoef > 0 ? (total/totalCoef).toFixed(2) : null;
+}
+function mention(avg) {
+  if (avg >= 16) return { text: 'Très Bien', color: '#2DD4A0' };
+  if (avg >= 14) return { text: 'Bien', color: '#1A6BFF' };
+  if (avg >= 12) return { text: 'Assez Bien', color: '#F0A020' };
+  if (avg >= 10) return { text: 'Passable', color: '#F5A623' };
+  return { text: 'Insuffisant', color: '#F04060' };
+}
+function renderNotes() {
+  const gav = calcGlobalAvg();
+  document.getElementById('gav-num').textContent = gav ? gav + '/20' : '—';
+  const men = gav ? mention(parseFloat(gav)) : null;
+  document.getElementById('gav-mention').textContent = men ? men.text : 'Aucune note';
+  document.getElementById('gav-mention').style.color = men ? men.color : 'var(--cobaltL)';
+  document.getElementById('gav-bars').innerHTML = SUBJECTS_NOTES.map(s => {
+    const grades = (NOTES[s.code]||[]).filter(g=>g!==''&&!isNaN(g)).map(Number);
+    const avg = grades.length ? grades.reduce((a,b)=>a+b,0)/grades.length : null;
+    const pct = avg ? (avg/20*100).toFixed(0) : 0;
+    return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+      <div style="font-size:9.5px;color:var(--soft);width:90px;flex-shrink:0">${s.code}</div>
+      <div style="flex:1;height:4px;border-radius:2px;background:rgba(26,107,255,0.1);overflow:hidden">
+        <div style="width:${pct}%;height:100%;border-radius:2px;background:${s.col};transition:width .5s"></div>
+      </div>
+      <div style="font-size:9.5px;font-family:var(--mono);color:var(--soft);width:36px;text-align:right">${avg?avg.toFixed(1):'—'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('notes-grid').innerHTML = SUBJECTS_NOTES.map(s => {
+    const grades = NOTES[s.code] || [];
+    const avg = calcAvg(grades);
+    const pct = avg ? (parseFloat(avg)/20*100).toFixed(0) : 0;
+    const men2 = avg ? mention(parseFloat(avg)) : null;
+    return `<div class="subject-card">
+      <div class="sc-header">
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-code" style="background:${s.col}18;color:${s.col}">${s.code}</div>
+      </div>
+      <div class="sc-avg" style="color:${men2?.color||'var(--muted)'}">${avg ? avg+'/20' : '—'}</div>
+      <div class="sc-avg-lbl">${men2?.text||'Aucune note'} · Coef. ${s.coef}</div>
+      <div class="sc-bar-wrap"><div class="sc-bar" style="width:${pct}%;background:${s.col}"></div></div>
+      ${grades.map((g,i) => `<div class="note-row">
+        <span class="note-lbl">Note ${i+1}</span>
+        <input class="note-input" value="${g}" placeholder="—" onchange="updateNote('${s.code}',${i},this.value)">
+        <button onclick="removeNote('${s.code}',${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;transition:color .15s" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--muted)'">✕</button>
+      </div>`).join('')}
+      <button class="add-note-btn" onclick="addNote('${s.code}')">+ Ajouter une note</button>
+    </div>`;
+  }).join('');
+  // Update profile avg
+  if (gav) { const el = document.getElementById('pf-avg'); if(el) el.textContent = gav; }
+}
+window.addNote = function(code) {
+  if (!NOTES[code]) NOTES[code] = [];
+  NOTES[code].push(''); saveNotes(); renderNotes();
+};
+window.updateNote = function(code, idx, val) {
+  if (!NOTES[code]) NOTES[code] = [];
+  NOTES[code][idx] = val; saveNotes(); renderNotes();
+};
+window.removeNote = function(code, idx) {
+  NOTES[code].splice(idx, 1); saveNotes(); renderNotes();
+};
+
+/* ── DOCUMENTS ──────────────────────────────────── */
+let DOCS = JSON.parse(localStorage.getItem('glt2_docs') || '[]');
+function saveDocs() { localStorage.setItem('glt2_docs', JSON.stringify(DOCS)); }
+
+const DOC_ICONS = { pdf:'📄', doc:'📝', docx:'📝', ppt:'📊', pptx:'📊', xls:'📈', xlsx:'📈', txt:'📋', png:'🖼️', jpg:'🖼️', jpeg:'🖼️' };
+function getExt(name) { return name.split('.').pop().toLowerCase(); }
+function getCategory(ext) {
+  if (['pdf'].includes(ext)) return 'pdf';
+  if (['doc','docx'].includes(ext)) return 'doc';
+  if (['ppt','pptx'].includes(ext)) return 'ppt';
+  if (['png','jpg','jpeg'].includes(ext)) return 'img';
+  return 'other';
+}
+
+window.handleFiles = function(files) {
+  Array.from(files).forEach(file => {
+    if (file.size > 5 * 1024 * 1024) { toast(`${file.name} trop lourd (max 5MB).`, 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      DOCS.push({ id: uid(), name: file.name, size: file.size, type: getExt(file.name), category: getCategory(getExt(file.name)), data: e.target.result, date: new Date().toLocaleDateString('fr-FR'), uploadedBy: USER?.name || 'Moi' });
+      saveDocs(); renderDocs();
+      toast(`${file.name} ajouté.`, 'success');
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('upload-zone').classList.remove('drag');
+};
+window.handleDrop = function(e) {
+  e.preventDefault();
+  handleFiles(e.dataTransfer.files);
+  document.getElementById('upload-zone').classList.remove('drag');
+};
+let docFilter = 'all';
+window.filterDocs = function(cat, btn) {
+  docFilter = cat;
+  document.querySelectorAll('.doc-filter').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderDocs();
+};
+window.delDoc = function(id) {
+  DOCS = DOCS.filter(d => d.id !== id); saveDocs(); renderDocs(); toast('Document supprimé.');
+};
+window.downloadDoc = function(id) {
+  const doc = DOCS.find(d => d.id === id);
+  if (!doc) return;
+  const a = document.createElement('a'); a.href = doc.data; a.download = doc.name; a.click();
+};
+function renderDocs() {
+  const filtered = docFilter === 'all' ? DOCS : DOCS.filter(d => d.category === docFilter);
+  const grid = document.getElementById('doc-grid');
+  if (!filtered.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-size:13px">Aucun document. Glisse des fichiers ci-dessus.</div>`; return; }
+  grid.innerHTML = filtered.map(d => {
+    const icon = DOC_ICONS[d.type] || '📁';
+    const kb = (d.size/1024).toFixed(0);
+    return `<div class="doc-card" onclick="downloadDoc('${d.id}')">
+      <button class="doc-del" onclick="event.stopPropagation();delDoc('${d.id}')">✕</button>
+      <div class="doc-icon" style="background:rgba(26,107,255,0.1)">${icon}</div>
+      <div class="doc-name">${d.name}</div>
+      <div class="doc-meta">${kb}KB · ${d.date}</div>
+      <div class="doc-meta" style="margin-top:2px">${d.uploadedBy}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── SONDAGES (FIREBASE) ────────────────────────── */
+let polls = [];
+function listenPolls() {
+  const pollRef = ref(db, 'polls');
+  onValue(pollRef, snap => {
+    polls = [];
+    const data = snap.val();
+    if (data) Object.entries(data).forEach(([key,val]) => polls.push({...val, id:key}));
+    polls.sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    renderPolls();
+  });
+}
+window.addChoice = function() {
+  const wrap = document.getElementById('choices-wrap');
+  const count = wrap.children.length + 1;
+  const div = document.createElement('div'); div.className = 'choice-row';
+  div.innerHTML = `<input class="choice-input" placeholder="Choix ${count}..."><button class="choice-del" onclick="delChoice(this)">✕</button>`;
+  wrap.appendChild(div);
+};
+window.delChoice = function(btn) {
+  const wrap = document.getElementById('choices-wrap');
+  if (wrap.children.length > 2) btn.parentElement.remove();
+  else toast('Minimum 2 choix requis.', 'error');
+};
+window.createPoll = async function() {
+  const q = document.getElementById('poll-q').value.trim();
+  if (!q) { toast('Écris une question.', 'error'); return; }
+  const choices = Array.from(document.querySelectorAll('.choice-input')).map(i => i.value.trim()).filter(Boolean);
+  if (choices.length < 2) { toast('Minimum 2 choix.', 'error'); return; }
+  const pollRef = ref(db, 'polls');
+  const newRef = push(pollRef);
+  await set(newRef, { question: q, choices: choices.map(c => ({text:c, votes:0})), voters:{}, author: USER?.name||'Classe', createdAt: Date.now(), active: true });
+  document.getElementById('poll-q').value = '';
+  document.querySelectorAll('.choice-input').forEach((i,idx) => i.value = '');
+  toast('Sondage publié !', 'gold');
+};
+window.votePoll = async function(pollId, choiceIdx) {
+  const poll = polls.find(p => p.id === pollId);
+  if (!poll) return;
+  if (poll.voters && poll.voters[USER?.uid]) { toast('Tu as déjà voté.', 'error'); return; }
+  const updates = {};
+  const currentVotes = poll.choices[choiceIdx].votes || 0;
+  updates[`polls/${pollId}/choices/${choiceIdx}/votes`] = currentVotes + 1;
+  updates[`polls/${pollId}/voters/${USER?.uid}`] = choiceIdx;
+  await ref(db).update(updates);
+  toast('Vote enregistré !', 'success');
+};
+window.delPoll = async function(pollId) {
+  await remove(ref(db, `polls/${pollId}`));
+  toast('Sondage supprimé.');
+};
+function renderPolls() {
+  const el = document.getElementById('polls-list');
+  const cpSection = document.getElementById('create-poll-section');
+  if (USER?.role === 'delegate') { if(cpSection) cpSection.style.display='block'; }
+  else { if(cpSection) cpSection.style.display='none'; }
+  if (!polls.length) { el.innerHTML = `<div class="gc" style="padding:28px;text-align:center;color:var(--muted);font-size:13px">Aucun sondage actif.</div>`; return; }
+  el.innerHTML = polls.map(poll => {
+    const totalVotes = poll.choices.reduce((a,c) => a+(c.votes||0), 0);
+    const hasVoted = poll.voters && poll.voters[USER?.uid] !== undefined;
+    const myVote = hasVoted ? poll.voters[USER?.uid] : null;
+    return `<div class="poll-card">
+      <div class="poll-q">${poll.question}</div>
+      ${poll.choices.map((c,i) => {
+        const pct = totalVotes > 0 ? Math.round((c.votes||0)/totalVotes*100) : 0;
+        const isMyVote = myVote == i;
+        return `<div class="poll-opt${isMyVote?' voted':''}" onclick="votePoll('${poll.id}',${i})">
+          <div class="poll-opt-fill" style="width:${hasVoted?pct:0}%"></div>
+          <span class="poll-opt-text">${isMyVote?'✓ ':''}${c.text}</span>
+          ${hasVoted?`<span class="poll-opt-pct">${pct}%</span>`:''}
+        </div>`;
+      }).join('')}
+      <div class="poll-meta">
+        <span>${totalVotes} vote${totalVotes>1?'s':''}</span>
+        <span class="poll-author">Par ${poll.author}</span>
+        ${USER?.role==='delegate'?`<button onclick="delPoll('${poll.id}')" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:10px;font-family:var(--f);transition:color .15s" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--muted)'">Supprimer</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── PROFIL ─────────────────────────────────────── */
+let PROFILE = JSON.parse(localStorage.getItem('glt2_profile') || '{}');
+function renderProfile() {
+  if (!USER) return;
+  const el = document.getElementById('profile-av-display');
+  if (PROFILE.avatar) { el.innerHTML = `<img src="${PROFILE.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`; }
+  else { el.textContent = USER.name.slice(0,2).toUpperCase(); }
+  document.getElementById('pf-name').textContent = PROFILE.fullName || USER.name;
+  const roleEl = document.getElementById('pf-role');
+  roleEl.textContent = USER.role === 'delegate' ? 'Délégué de classe' : 'Étudiant';
+  roleEl.style.background = USER.role === 'delegate' ? 'rgba(255,215,0,0.1)' : 'rgba(26,107,255,0.1)';
+  roleEl.style.color = USER.role === 'delegate' ? 'var(--gold)' : 'var(--cobaltL)';
+  document.getElementById('pf-edit-name').value = PROFILE.fullName || USER.name;
+  document.getElementById('pf-phone').value = PROFILE.phone || '';
+  document.getElementById('pf-email').value = PROFILE.email || '';
+  document.getElementById('pf-group').value = PROFILE.group || '';
+  document.getElementById('pf-goal').value = PROFILE.goal || '';
+  document.getElementById('pf-rem-count').textContent = REM.filter(r=>!r.done).length;
+  document.getElementById('pf-abs-count').textContent = ABSENCES.length;
+  const sessions = parseInt(localStorage.getItem('glt2_sessions')||'0');
+  document.getElementById('pf-sessions').textContent = sessions;
+}
+window.saveProfile = function() {
+  PROFILE.fullName = document.getElementById('pf-edit-name').value.trim() || USER.name;
+  PROFILE.phone = document.getElementById('pf-phone').value.trim();
+  PROFILE.email = document.getElementById('pf-email').value.trim();
+  PROFILE.group = document.getElementById('pf-group').value.trim();
+  PROFILE.goal = document.getElementById('pf-goal').value;
+  localStorage.setItem('glt2_profile', JSON.stringify(PROFILE));
+  document.getElementById('menu-uname').textContent = PROFILE.fullName;
+  toast('Profil sauvegardé.', 'success');
+  renderProfile();
+};
+window.loadAvatar = function(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    PROFILE.avatar = e.target.result;
+    localStorage.setItem('glt2_profile', JSON.stringify(PROFILE));
+    renderProfile(); toast('Photo mise à jour.', 'success');
+  };
+  reader.readAsDataURL(file);
+};
+window.logoutUser = function() {
+  if (confirm('Se déconnecter ? Tes rappels personnels resteront sauvegardés.')) {
+    localStorage.removeItem('glt2_v5_user');
+    location.reload();
+  }
+};
+
+/* ── ABSENCES ───────────────────────────────────── */
+let ABSENCES = JSON.parse(localStorage.getItem('glt2_abs') || '[]');
+function saveAbsences() { localStorage.setItem('glt2_abs', JSON.stringify(ABSENCES)); }
+function renderAbsences() {
+  const total = ABSENCES.filter(a => a.type === 'abs').length;
+  const ret = ABSENCES.filter(a => a.type === 'ret').length;
+  const just = ABSENCES.filter(a => a.just).length;
+  const hrs = ABSENCES.filter(a => a.type === 'abs').length * 2;
+  document.getElementById('abs-total').textContent = total;
+  document.getElementById('abs-ret').textContent = ret;
+  document.getElementById('abs-just').textContent = just;
+  document.getElementById('abs-hrs').textContent = hrs + 'h';
+  const el = document.getElementById('abs-list');
+  if (!ABSENCES.length) { el.innerHTML = `<div class="empty-s">Aucune absence enregistrée.</div>`; return; }
+  const sorted = [...ABSENCES].sort((a,b) => b.date.localeCompare(a.date));
+  el.innerHTML = sorted.map(a => {
+    const ds = new Date(a.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+    const badgeClass = a.type==='abs' ? 'abs' : 'ret';
+    const badgeLbl = a.type==='abs' ? 'Absence' : 'Retard';
+    return `<div class="abs-item">
+      <span class="abs-badge ${badgeClass}">${badgeLbl}</span>
+      <div class="abs-info">
+        <div class="abs-course">${a.course||'Cours non précisé'}</div>
+        <div class="abs-date">${ds}${a.just?' · '+a.just:''}</div>
+      </div>
+      <button class="abs-del" onclick="delAbs('${a.id}')">✕</button>
+    </div>`;
+  }).join('');
+  if (document.getElementById('pf-abs-count')) document.getElementById('pf-abs-count').textContent = ABSENCES.length;
+}
+window.addAbsence = function() {
+  const course = document.getElementById('abs-course').value;
+  const date = document.getElementById('abs-date').value;
+  if (!course || !date) { toast('Cours et date requis.', 'error'); return; }
+  ABSENCES.push({ id: uid(), course, date, type: document.getElementById('abs-type').value, just: document.getElementById('abs-just-text').value.trim() });
+  saveAbsences(); renderAbsences();
+  document.getElementById('abs-just-text').value = '';
+  toast('Absence enregistrée.', 'success');
+};
+window.delAbs = function(id) {
+  ABSENCES = ABSENCES.filter(a => a.id !== id); saveAbsences(); renderAbsences(); toast('Supprimée.');
+};
+window.clearAbsences = function() {
+  if (confirm('Effacer tout l\u2019historique des absences ?')) { ABSENCES = []; saveAbsences(); renderAbsences(); }
+};
+
+/* ── TIMER POMODORO ─────────────────────────────── */
+const MODES = { work:{label:'Travail',secs:25*60}, short:{label:'Pause courte',secs:5*60}, long:{label:'Pause longue',secs:15*60} };
+let timerMode = 'work', timerSecs = MODES.work.secs, timerRunning = false, timerInterval = null;
+let timerSessions = parseInt(localStorage.getItem('glt2_sessions')||'0');
+let timerHistory = JSON.parse(localStorage.getItem('glt2_timer_hist')||'[]');
+
+const CIRCUMFERENCE = 2 * Math.PI * 90; // 565.2
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSecs/60), s = timerSecs%60;
+  document.getElementById('timer-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timer-mode-lbl').textContent = MODES[timerMode].label;
+  const total = MODES[timerMode].secs;
+  const progress = timerSecs / total;
+  const offset = CIRCUMFERENCE * (1 - progress);
+  document.getElementById('timer-circle').style.strokeDashoffset = offset;
+  document.getElementById('timer-sessions').textContent = timerSessions;
+}
+window.setMode = function(mode, btn) {
+  timerMode = mode; timerSecs = MODES[mode].secs;
+  if (timerRunning) { clearInterval(timerInterval); timerRunning = false; document.getElementById('timer-start-btn').textContent = 'Démarrer'; }
+  document.querySelectorAll('.tm-btn').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+  updateTimerDisplay();
+};
+window.toggleTimer = function() {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerRunning = false;
+    document.getElementById('timer-start-btn').textContent = 'Reprendre';
+  } else {
+    timerRunning = true;
+    document.getElementById('timer-start-btn').textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      timerSecs--;
+      updateTimerDisplay();
+      if (timerSecs <= 0) {
+        clearInterval(timerInterval); timerRunning = false;
+        document.getElementById('timer-start-btn').textContent = 'Démarrer';
+        if (timerMode === 'work') {
+          timerSessions++;
+          localStorage.setItem('glt2_sessions', timerSessions);
+          const task = document.getElementById('timer-task').value.trim() || 'Session de travail';
+          timerHistory.unshift({ task, duration: MODES.work.label, time: ts(), date: new Date().toLocaleDateString('fr-FR') });
+          if (timerHistory.length > 20) timerHistory.pop();
+          localStorage.setItem('glt2_timer_hist', JSON.stringify(timerHistory));
+          renderTimerHistory();
+          toast('Session terminée ! Bien joué.', 'success');
+          if (Notification.permission === 'granted') new Notification('GLT2 Timer', {body:'Session de travail terminée ! Prends une pause.'});
+        } else {
+          toast('Pause terminée ! Au travail.', 'info');
+        }
+        timerSecs = MODES[timerMode].secs;
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+};
+window.resetTimer = function() {
+  clearInterval(timerInterval); timerRunning = false;
+  timerSecs = MODES[timerMode].secs;
+  document.getElementById('timer-start-btn').textContent = 'Démarrer';
+  updateTimerDisplay();
+};
+function renderTimerHistory() {
+  const el = document.getElementById('timer-history-list');
+  if (!timerHistory.length) { el.innerHTML = `<div class="empty-s">Aucune session today.</div>`; return; }
+  el.innerHTML = timerHistory.slice(0,10).map(h => `<div class="th-item"><div class="th-dot"></div><div class="th-task">${h.task}</div><div class="th-dur">${h.date} · ${h.time}</div></div>`).join('');
+}
+
+/* ── INIT NEW FEATURES ──────────────────────────── */
+function initNewFeatures() {
+  renderCalendar();
+  renderNotes();
+  renderDocs();
+  listenPolls();
+  renderAbsences();
+  updateTimerDisplay();
+  renderTimerHistory();
+  renderProfile();
+  // Set default dates
+  document.getElementById('ev-d').value = new Date().toISOString().split('T')[0];
+  document.getElementById('abs-date').value = new Date().toISOString().split('T')[0];
+}
+
+// Auto-login déclenché ici, APRÈS l'override de launchApp
+// Ainsi initNewFeatures() est bien appelé via le launchApp surchargé
+if (USER) launchApp();
+
+// Check notif status on load
+  if (Notification.permission === 'granted') {
+    document.getElementById('notif-btn').textContent = 'Activées';
+    document.getElementById('notif-btn').classList.add('enabled');
+    document.getElementById('notif-status').textContent = 'Notifications activées';
+  }
+} // end initApp()
+</script>
+</body>
+</html>

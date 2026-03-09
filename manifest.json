@@ -1,0 +1,36 @@
+{
+  "name": "GLT2 Phoenix — ESCOMEGE",
+  "short_name": "GLT2",
+  "description": "Espace numérique de la classe GLT2 — Gestion Logistique & Transport, Niveau II",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04050D",
+  "theme_color": "#1A6BFF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='url(%23g)'/><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23000'/><stop offset='1' stop-color='%231A6BFF'/></linearGradient></defs><text x='96' y='128' font-size='90' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'>G2</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "lang": "fr",
+  "shortcuts": [
+    {
+      "name": "Aujourd'hui",
+      "url": "./index.html#today",
+      "description": "Voir les cours du jour"
+    },
+    {
+      "name": "Rappels",
+      "url": "./index.html#rem",
+      "description": "Gérer les rappels"
+    }
+  ]
+}
